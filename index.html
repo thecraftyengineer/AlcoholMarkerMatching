@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marker Color Cross-Reference</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap');
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#f7f5f0;--surface:#fff;--border:#e2ddd6;--text:#1a1814;--muted:#7a7469;
+    --accent:#2d5a3d;--accent-light:#e8f2eb;--close:#fff7e6;--close-border:#e8c84a;--no-match:#e8e4de;
+  }
+  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+  header{background:var(--surface);border-bottom:1px solid var(--border);padding:14px 20px;position:sticky;top:0;z-index:100}
+  .header-inner{max-width:1300px;margin:0 auto}
+  h1{font-family:'Space Mono',monospace;font-size:17px;font-weight:700;letter-spacing:-.5px}
+  .subtitle{font-size:10px;color:var(--muted);margin-top:2px;font-family:'Space Mono',monospace}
+  .tabs{display:flex;gap:3px;margin-top:12px;flex-wrap:wrap}
+  .tab{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;padding:6px 13px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:all .15s;white-space:nowrap}
+  .tab.active{background:var(--text);color:#fff;border-color:var(--text)}
+  .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  input[type="text"]{font-family:'DM Sans',sans-serif;font-size:13px;padding:6px 12px;border:1px solid var(--border);border-radius:7px;background:var(--bg);color:var(--text);width:200px;outline:none}
+  input[type="text"]:focus{border-color:var(--accent)}
+  select{font-family:'DM Sans',sans-serif;font-size:13px;padding:6px 12px;border:1px solid var(--border);border-radius:7px;background:var(--bg);color:var(--text);outline:none;cursor:pointer}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;font-size:10px;color:var(--muted);margin-top:8px}
+  .legend-item{display:flex;align-items:center;gap:4px}
+  .legend-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+  .stats-bar{font-size:10px;font-family:'Space Mono',monospace;color:var(--muted);margin-top:6px}
+  .stat{color:var(--text);font-weight:700}
+  main{max-width:1300px;margin:0 auto;padding:16px 20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:9px;overflow:hidden;transition:box-shadow .15s}
+  .card:hover{box-shadow:0 2px 10px rgba(0,0,0,.07)}
+  .card.no-match{background:#fafaf8}
+  .card-colors{display:flex;height:48px}
+  .swatch{flex:1;position:relative;display:flex;align-items:flex-end;padding:3px 5px}
+  .swatch-label{font-size:8px;font-family:'Space Mono',monospace;font-weight:700;background:rgba(255,255,255,.75);border-radius:2px;padding:1px 3px;mix-blend-mode:multiply}
+  .divider{width:2px;background:var(--bg);flex-shrink:0}
+  .card-body{padding:8px 10px}
+  .card-row{display:flex;gap:6px;align-items:flex-start}
+  .brand-block{flex:1;min-width:0}
+  .brand-tag{font-size:8px;font-family:'Space Mono',monospace;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:1px}
+  .color-code{font-family:'Space Mono',monospace;font-size:10px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .color-name{font-size:9px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+  .match-badge{flex-shrink:0;font-size:8px;font-family:'Space Mono',monospace;font-weight:700;padding:2px 5px;border-radius:4px;align-self:center}
+  .match-exact{background:var(--accent-light);color:var(--accent)}
+  .match-close{background:var(--close);color:#8a6800;border:1px solid var(--close-border)}
+  .match-none{background:var(--no-match);color:var(--muted)}
+  .arrow{color:var(--muted);font-size:12px;align-self:center;flex-shrink:0}
+  .empty-state{grid-column:1/-1;text-align:center;padding:50px 20px;color:var(--muted);font-family:'Space Mono',monospace;font-size:13px}
+  .family-divider{grid-column:1/-1;font-family:'Space Mono',monospace;font-size:9px;font-weight:700;color:var(--muted);padding:8px 0 3px;border-bottom:1px solid var(--border);letter-spacing:1px;text-transform:uppercase}
+  /* Ohuhu specific */
+  .old-code{font-size:8px;color:var(--muted);font-family:'Space Mono',monospace;margin-top:1px}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div>
+        <h1>Marker Color Cross-Reference</h1>
+        <div class="subtitle">Copic · OLO · Altenew · Ohuhu Honolulu — all brands, one tool</div>
+      </div>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#c8e6c9;border:1px solid #81c784"></div>Close match</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#fff8e1;border:1px solid #ffd54f"></div>Approximate</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#e8e4de;border:1px solid #ccc"></div>No equivalent</div>
+      </div>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab active" onclick="switchTab('copic_olo')">Copic → OLO</button>
+      <button class="tab" onclick="switchTab('olo_copic')">OLO → Copic</button>
+      <button class="tab" onclick="switchTab('altenew_copic')">Altenew → Copic</button>
+      <button class="tab" onclick="switchTab('ohuhu_copic')">Ohuhu → Copic</button>
+    </div>
+    <div class="controls">
+      <input type="text" id="search" placeholder="Search name or code…" oninput="render()" />
+      <select id="family-filter" onchange="render()"><option value="">All families</option></select>
+      <select id="match-filter" onchange="render()">
+        <option value="">All matches</option>
+        <option value="close">Close</option>
+        <option value="approx">Approximate</option>
+        <option value="none">No match</option>
+      </select>
+    </div>
+    <div class="stats-bar" id="stats"></div>
+  </div>
+</header>
+<main><div class="grid" id="grid"></div></main>
+
+<script>
+// ── COPIC DATA (source brand) ────────────────────────────────────────
+const COPIC = [
+  {cc:"0",cn:"Colorless Blender",ch:"#FFFFFF",oc:"Zero 0",on:"Zero",oh:"#FFFFFF",m:"close"},
+  {cc:"100",cn:"Black",ch:"#0a0a0a",oc:"K",on:"Pure Black",oh:"#1a1a1a",m:"close"},
+  {cc:"110",cn:"Special Black",ch:"#141414",oc:"BK",on:"Blue Black",oh:"#181d22",m:"approx"},
+  // BLUE
+  {cc:"B0000",cn:"Pale Celestine",ch:"#EBF7FA",oc:"B2.0",on:"Ice",oh:"#D6EDF5",m:"close"},
+  {cc:"B000",cn:"Pale Porcelain Blue",ch:"#DFF1F7",oc:"B2.0",on:"Ice",oh:"#D6EDF5",m:"close"},
+  {cc:"B00",cn:"Frost Blue",ch:"#E6F4F7",oc:"B2.0",on:"Ice",oh:"#D6EDF5",m:"close"},
+  {cc:"B01",cn:"Mint Blue",ch:"#DAEEF5",oc:"B2.2",on:"Sky",oh:"#BDE0F0",m:"close"},
+  {cc:"B02",cn:"Robin's Egg Blue",ch:"#C0E4F2",oc:"B2.2",on:"Sky",oh:"#BDE0F0",m:"close"},
+  {cc:"B04",cn:"Tahitian Blue",ch:"#8EC8E8",oc:"B2.4",on:"Bluebird",oh:"#7BBFDF",m:"close"},
+  {cc:"B05",cn:"Process Blue",ch:"#4FA0D0",oc:"B2.6",on:"Azure",oh:"#4496C8",m:"close"},
+  {cc:"B06",cn:"Peacock Blue",ch:"#2878B4",oc:"B4.6",on:"Blueberry",oh:"#3070A8",m:"close"},
+  {cc:"B12",cn:"Ice Blue",ch:"#D4EAF2",oc:"B1.1",on:"Light Blue",oh:"#C8E2EE",m:"close"},
+  {cc:"B14",cn:"Light Blue",ch:"#94C8E4",oc:"B2.4",on:"Bluebird",oh:"#7BBFDF",m:"close"},
+  {cc:"B16",cn:"Cyanine Blue",ch:"#1A6DB5",oc:"B0.5",on:"Blue Sapphire",oh:"#1E5FA2",m:"close"},
+  {cc:"B18",cn:"Lapis Lazuli",ch:"#1458A0",oc:"B0.6",on:"Lapis Lazuli",oh:"#1A4E90",m:"close"},
+  {cc:"B21",cn:"Baby Blue",ch:"#C4DFF2",oc:"B2.2",on:"Sky",oh:"#BDE0F0",m:"close"},
+  {cc:"B23",cn:"Phthalo Blue",ch:"#7AB0D8",oc:"B2.4",on:"Bluebird",oh:"#7BBFDF",m:"close"},
+  {cc:"B24",cn:"Sky",ch:"#5494C8",oc:"B2.6",on:"Azure",oh:"#4496C8",m:"close"},
+  {cc:"B26",cn:"Cobalt Blue",ch:"#2860A0",oc:"B4.6",on:"Blueberry",oh:"#3070A8",m:"close"},
+  {cc:"B28",cn:"Royal Blue",ch:"#1048A0",oc:"B4.7",on:"Denim",oh:"#1a3c7a",m:"approx"},
+  {cc:"B29",cn:"Ultramarine",ch:"#1040A0",oc:"B0.7",on:"Ultramarine",oh:"#2240A0",m:"close"},
+  {cc:"B32",cn:"Pale Blue",ch:"#B2D4EC",oc:"B4.1",on:"Powder Blue",oh:"#A8CCDF",m:"close"},
+  {cc:"B34",cn:"Manganese Blue",ch:"#7ABCE0",oc:"B2.4",on:"Bluebird",oh:"#7BBFDF",m:"close"},
+  {cc:"B37",cn:"Antwerp Blue",ch:"#3068A0",oc:"B4.6",on:"Blueberry",oh:"#3070A8",m:"close"},
+  {cc:"B39",cn:"Prussian Blue",ch:"#1a3868",oc:"B4.7",on:"Denim",oh:"#1a3c7a",m:"close"},
+  {cc:"B41",cn:"Powder Blue",ch:"#C4DCEC",oc:"B4.1",on:"Powder Blue",oh:"#A8CCDF",m:"close"},
+  {cc:"B45",cn:"Smoky Blue",ch:"#8AAAC4",oc:"B4.3",on:"Vintage Blue",oh:"#8898b4",m:"close"},
+  {cc:"B52",cn:"Soft Greyed Blue",ch:"#AABCCC",oc:"B6.0",on:"Beluga Whale",oh:"#A0B4C4",m:"close"},
+  {cc:"B60",cn:"Pale Blue Gray",ch:"#E3E7F5",oc:"B1.0",on:"Crystal",oh:"#D8E8F2",m:"close"},
+  {cc:"B63",cn:"Light Hydrangea",ch:"#A8C0E8",oc:"B6.3",on:"Dolphin",oh:"#9AB4D8",m:"close"},
+  {cc:"B66",cn:"Clematis",ch:"#6A8CB4",oc:"B6.5",on:"Narwhal",oh:"#607EA8",m:"close"},
+  {cc:"B69",cn:"Stratosphere",ch:"#3C5878",oc:"B6.7",on:"Humpback Whale",oh:"#384e68",m:"close"},
+  {cc:"B79",cn:"Iris",ch:"#4a60a8",oc:"B4.6",on:"Blueberry",oh:"#3070A8",m:"approx"},
+  {cc:"B91",cn:"Pale Grayish Blue",ch:"#D0D8E8",oc:"B6.0",on:"Beluga Whale",oh:"#A0B4C4",m:"approx"},
+  {cc:"B93",cn:"Light Crockery Blue",ch:"#B4C4D8",oc:"B6.1",on:"Shark",oh:"#9AAABB",m:"close"},
+  {cc:"B95",cn:"Light Grayish Cobalt",ch:"#9AB0C8",oc:"B6.3",on:"Dolphin",oh:"#9AB4D8",m:"close"},
+  {cc:"B97",cn:"Night Blue",ch:"#4A5C84",oc:"B6.7",on:"Humpback Whale",oh:"#384e68",m:"approx"},
+  {cc:"B99",cn:"Agate",ch:"#3C4A6A",oc:"B4.7",on:"Denim",oh:"#1a3c7a",m:"approx"},
+  // BG
+  {cc:"BG0000",cn:"Pale Aqua",ch:"#EDF6F2",oc:"BG1.0",on:"Glacier",oh:"#DFF0EC",m:"close"},
+  {cc:"BG01",cn:"Aqua Blue",ch:"#9EDCE8",oc:"BG2.3",on:"Aqua Green",oh:"#8ACCD8",m:"close"},
+  {cc:"BG02",cn:"New Blue",ch:"#72C8DC",oc:"BG0.4",on:"Turquoise",oh:"#5CBECE",m:"approx"},
+  {cc:"BG05",cn:"Holiday Blue",ch:"#44A4C4",oc:"BG0.7",on:"Blue Iguana",oh:"#3892A8",m:"close"},
+  {cc:"BG07",cn:"Petroleum Blue",ch:"#1E7896",oc:"BG0.8",on:"Deep Sea",oh:"#1A6880",m:"close"},
+  {cc:"BG09",cn:"Blue Green",ch:"#006080",oc:"BG0.8",on:"Deep Sea",oh:"#1A6880",m:"close"},
+  {cc:"BG10",cn:"Cool Shadow",ch:"#CCEAF0",oc:"BG1.2",on:"Tropical Sea",oh:"#C0E4EC",m:"close"},
+  {cc:"BG11",cn:"Moon White",ch:"#D4EEF5",oc:"BG1.0",on:"Glacier",oh:"#DFF0EC",m:"close"},
+  {cc:"BG13",cn:"Mint Green",ch:"#88CCDC",oc:"BG2.3",on:"Aqua Green",oh:"#8ACCD8",m:"close"},
+  {cc:"BG15",cn:"Aqua",ch:"#50B4CC",oc:"BG1.6",on:"Teal",oh:"#40A8B8",m:"approx"},
+  {cc:"BG18",cn:"Teal Blue",ch:"#007090",oc:"BG0.8",on:"Deep Sea",oh:"#1A6880",m:"close"},
+  {cc:"BG23",cn:"Coral Sea",ch:"#C9E6E0",oc:"BG2.1",on:"Sea Glass",oh:"#BEE4DA",m:"close"},
+  {cc:"BG25",cn:"Grayish Cobalt",ch:"#80ACBC",oc:"BG7.2",on:"Silver Jade",oh:"#7098A0",m:"close"},
+  {cc:"BG34",cn:"Horizon Green",ch:"#8ECCD0",oc:"BG2.4",on:"Fluorite",oh:"#80C4CE",m:"close"},
+  {cc:"BG45",cn:"Nile Blue",ch:"#80AAAA",oc:"BG7.3",on:"Blue Spruce",oh:"#688890",m:"close"},
+  {cc:"BG49",cn:"Duck Blue",ch:"#3C8090",oc:"BG2.7",on:"Peacock",oh:"#307080",m:"close"},
+  {cc:"BG57",cn:"Jasper",ch:"#5A9898",oc:"BG7.3",on:"Blue Spruce",oh:"#688890",m:"close"},
+  {cc:"BG70",cn:"Ocean Mist",ch:"#C4D8D0",oc:"BG7.0",on:"Forest Mist",oh:"#B8D0C8",m:"close"},
+  {cc:"BG72",cn:"Ice Ocean",ch:"#7BBABE",oc:"BG7.2",on:"Silver Jade",oh:"#7098A0",m:"close"},
+  {cc:"BG78",cn:"Bronze",ch:"#5A8080",oc:"BG7.6",on:"Grandidierite",oh:"#507080",m:"close"},
+  {cc:"BG96",cn:"Bush",ch:"#6A8C8C",oc:"BG7.6",on:"Grandidierite",oh:"#507080",m:"close"},
+  {cc:"BG99",cn:"Flagstone Blue",ch:"#4C6868",oc:"BG7.6",on:"Grandidierite",oh:"#507080",m:"close"},
+  // BV
+  {cc:"BV0000",cn:"Pale Thistle",ch:"#F2F0F8",oc:"BV2.0",on:"Light Periwinkle",oh:"#C8C8E4",m:"close"},
+  {cc:"BV01",cn:"Viola",ch:"#C8BEDD",oc:"BV2.2",on:"Periwinkle",oh:"#A8A8D0",m:"close"},
+  {cc:"BV04",cn:"Blue Berry",ch:"#8878B8",oc:"BV2.3",on:"Hyacinth",oh:"#8878C0",m:"close"},
+  {cc:"BV08",cn:"Blue Violet",ch:"#7060A8",oc:"BV4.2",on:"Bellflower",oh:"#6860B0",m:"close"},
+  {cc:"BV11",cn:"Soft Violet",ch:"#D8D0E8",oc:"BV1.1",on:"Lavender Jade",oh:"#D0D0E8",m:"close"},
+  {cc:"BV13",cn:"Hydrangea Blue",ch:"#C0A8D4",oc:"BV1.2",on:"Woodland Phlox",oh:"#C0A8D8",m:"close"},
+  {cc:"BV17",cn:"Deep Reddish Blue",ch:"#6040A0",oc:"BV4.4",on:"Globe Thistle",oh:"#585098",m:"close"},
+  {cc:"BV20",cn:"Dull Lavender",ch:"#D0C8E0",oc:"BV1.1",on:"Lavender Jade",oh:"#D0D0E8",m:"close"},
+  {cc:"BV29",cn:"Slate",ch:"#6058A0",oc:"BV4.5",on:"Concord Grape",oh:"#5448A0",m:"close"},
+  {cc:"BV34",cn:"Bluebell",ch:"#C0B0D8",oc:"BV1.4",on:"Wild Violet",oh:"#B8A8D0",m:"close"},
+  // C GRAY
+  {cc:"C-0",cn:"Cool Gray 0",ch:"#EAEFF2",oc:"CG0",on:"Cool Gray 0",oh:"#ECEEED",m:"close"},
+  {cc:"C-1",cn:"Cool Gray 1",ch:"#E6EBEE",oc:"CG1",on:"Cool Gray 1",oh:"#E0E4E6",m:"close"},
+  {cc:"C-3",cn:"Cool Gray 3",ch:"#CED6DB",oc:"CG3",on:"Cool Gray 3",oh:"#C8CED2",m:"close"},
+  {cc:"C-5",cn:"Cool Gray 5",ch:"#A3ADB4",oc:"CG5",on:"Cool Gray 5",oh:"#A0AAAE",m:"close"},
+  {cc:"C-7",cn:"Cool Gray 7",ch:"#6D767C",oc:"CG7",on:"Cool Gray 7",oh:"#6A7276",m:"close"},
+  {cc:"C-9",cn:"Cool Gray 9",ch:"#3F4549",oc:"CG9",on:"Cool Gray 9",oh:"#3C4044",m:"close"},
+  // E EARTH
+  {cc:"E00",cn:"Cotton Pearl",ch:"#FEF7EF",oc:"OR7.1",on:"Sand",oh:"#F8EDD8",m:"approx"},
+  {cc:"E01",cn:"Pink Flamingo",ch:"#FEEAE0",oc:"OR1.2",on:"Conch",oh:"#FCDCC8",m:"close"},
+  {cc:"E02",cn:"Fruit Pink",ch:"#FDDFCE",oc:"OR1.3",on:"Papaya",oh:"#FBC4A8",m:"close"},
+  {cc:"E08",cn:"Brown",ch:"#D47040",oc:"O2.7",on:"Cinnamon",oh:"#D06030",m:"close"},
+  {cc:"E09",cn:"Burnt Sienna",ch:"#C05A30",oc:"O2.7",on:"Cinnamon",oh:"#D06030",m:"close"},
+  {cc:"E11",cn:"Barley Beige",ch:"#FEEFDE",oc:"YO2.2",on:"Pudding",oh:"#FAEAC8",m:"close"},
+  {cc:"E13",cn:"Light Suntan",ch:"#FBDC9F",oc:"YO2.3",on:"Butterscotch",oh:"#F8D888",m:"close"},
+  {cc:"E15",cn:"Dark Suntan",ch:"#F8B860",oc:"O2.2",on:"Cantaloupe",oh:"#F8A840",m:"close"},
+  {cc:"E17",cn:"Reddish Brass",ch:"#D87830",oc:"O2.5",on:"Caramel",oh:"#D88030",m:"close"},
+  {cc:"E19",cn:"Redwood",ch:"#A84820",oc:"OR3.7",on:"Mocha",oh:"#905030",m:"close"},
+  {cc:"E21",cn:"Soft Sun",ch:"#FEEFD8",oc:"YO2.2",on:"Pudding",oh:"#FAEAC8",m:"close"},
+  {cc:"E23",cn:"Hazel",ch:"#F8D08C",oc:"YO2.3",on:"Butterscotch",oh:"#F8D888",m:"close"},
+  {cc:"E29",cn:"Burnt Umber",ch:"#883010",oc:"OR3.8",on:"Coffee",oh:"#703020",m:"close"},
+  {cc:"E31",cn:"Brick Beige",ch:"#F7ECD7",oc:"O4.0",on:"Almond",oh:"#F8E8D0",m:"close"},
+  {cc:"E33",cn:"Sand",ch:"#F5DBB8",oc:"OR7.1",on:"Sand",oh:"#F8EDD8",m:"close"},
+  {cc:"E34",cn:"Toast",ch:"#F0C890",oc:"YO2.5",on:"Yellow Ochre",oh:"#E8C070",m:"close"},
+  {cc:"E35",cn:"Chamois",ch:"#ECD0AD",oc:"OR7.2",on:"Rose Beige",oh:"#F0D8C0",m:"close"},
+  {cc:"E37",cn:"Sepia",ch:"#D09060",oc:"YO2.7",on:"Sepia",oh:"#A87840",m:"approx"},
+  {cc:"E39",cn:"Leather",ch:"#A05020",oc:"OR3.8",on:"Coffee",oh:"#703020",m:"close"},
+  {cc:"E43",cn:"Dull Ivory",ch:"#F0DEC0",oc:"OR7.2",on:"Rose Beige",oh:"#F0D8C0",m:"close"},
+  {cc:"E44",cn:"Clay",ch:"#E8C89A",oc:"OR7.4",on:"Milk Tea",oh:"#E0C090",m:"close"},
+  {cc:"E47",cn:"Dark Brown",ch:"#B07040",oc:"OR3.7",on:"Mocha",oh:"#905030",m:"approx"},
+  {cc:"E49",cn:"Dark Bark",ch:"#703820",oc:"OR4.8",on:"Cacao Bean",oh:"#603028",m:"close"},
+  {cc:"E53",cn:"Raw Silk",ch:"#F0D8B8",oc:"OR7.2",on:"Rose Beige",oh:"#F0D8C0",m:"close"},
+  {cc:"E55",cn:"Light Camel",ch:"#E8C890",oc:"OR7.4",on:"Milk Tea",oh:"#E0C090",m:"close"},
+  {cc:"E57",cn:"Light Walnut",ch:"#C09060",oc:"OR7.6",on:"Light Walnut",oh:"#B88050",m:"close"},
+  {cc:"E59",cn:"Walnut",ch:"#906040",oc:"OR4.7",on:"Chocolate",oh:"#784838",m:"close"},
+  {cc:"E63",cn:"Caramel",ch:"#E8BC78",oc:"YO2.5",on:"Yellow Ochre",oh:"#E8C070",m:"close"},
+  {cc:"E67",cn:"Golden Brown",ch:"#C07828",oc:"O7.7",on:"Golden Eagle",oh:"#B07820",m:"close"},
+  {cc:"E68",cn:"Hazel",ch:"#A86020",oc:"O7.8",on:"Smoky Quartz",oh:"#906020",m:"close"},
+  {cc:"E69",cn:"Chestnut",ch:"#804018",oc:"OR4.8",on:"Cacao Bean",oh:"#603028",m:"close"},
+  {cc:"E71",cn:"Champagne",ch:"#F4E0D0",oc:"OR7.2",on:"Rose Beige",oh:"#F0D8C0",m:"close"},
+  {cc:"E72",cn:"Silver Grey",ch:"#DCCCC0",oc:"OR4.1",on:"Oyster",oh:"#D8C0AE",m:"close"},
+  {cc:"E74",cn:"Cocoa Brown",ch:"#C8A080",oc:"OR4.4",on:"Rosy Bonnet",oh:"#C09080",m:"close"},
+  {cc:"E77",cn:"Maroon",ch:"#804030",oc:"OR4.7",on:"Chocolate",oh:"#784838",m:"close"},
+  {cc:"E79",cn:"Cashew",ch:"#604030",oc:"OR4.8",on:"Cacao Bean",oh:"#603028",m:"close"},
+  {cc:"E81",cn:"Ivory",ch:"#F8E8D0",oc:"O4.0",on:"Almond",oh:"#F8E8D0",m:"close"},
+  {cc:"E87",cn:"Fig",ch:"#8C5838",oc:"OR3.8",on:"Coffee",oh:"#703020",m:"close"},
+  {cc:"E93",cn:"Tea Rose",ch:"#FACCC0",oc:"OR2.1",on:"Morganite",oh:"#F0C0B0",m:"close"},
+  {cc:"E97",cn:"Light Caramel",ch:"#F4B46C",oc:"O2.4",on:"Golden Poppy",oh:"#E8A04A",m:"close"},
+  {cc:"E99",cn:"Baked Earth",ch:"#C07038",oc:"O2.7",on:"Cinnamon",oh:"#D06030",m:"close"},
+  // G GREEN
+  {cc:"G00",cn:"Jade Green",ch:"#EBF5F0",oc:"G0.1",on:"Jadeite Glass",oh:"#E0F0E8",m:"close"},
+  {cc:"G02",cn:"Spectrum Green",ch:"#9ED4B4",oc:"G0.4",on:"Jade",oh:"#80C8A0",m:"close"},
+  {cc:"G03",cn:"Meadow Green",ch:"#70C090",oc:"G1.4",on:"Spearmint",oh:"#50B880",m:"close"},
+  {cc:"G05",cn:"Emerald Green",ch:"#30A060",oc:"G0.6",on:"Emerald",oh:"#20A858",m:"close"},
+  {cc:"G07",cn:"Nile Green",ch:"#108050",oc:"G1.7",on:"Evergreen",oh:"#107840",m:"close"},
+  {cc:"G09",cn:"Veronese Green",ch:"#006040",oc:"G1.8",on:"Mallard",oh:"#005038",m:"close"},
+  {cc:"G12",cn:"Sea Green",ch:"#A8DCB8",oc:"G5.1",on:"Sugar Pea",oh:"#A8D4A8",m:"close"},
+  {cc:"G14",cn:"Apple Green",ch:"#78C898",oc:"G1.5",on:"Shamrock",oh:"#50C080",m:"close"},
+  {cc:"G17",cn:"Forest Green",ch:"#108850",oc:"G1.7",on:"Evergreen",oh:"#107840",m:"close"},
+  {cc:"G24",cn:"Willow",ch:"#88C880",oc:"G5.3",on:"Green Bean",oh:"#80C070",m:"close"},
+  {cc:"G28",cn:"Ocean Green",ch:"#1A8850",oc:"G1.7",on:"Evergreen",oh:"#107840",m:"close"},
+  {cc:"G43",cn:"Pistachio",ch:"#B0D8A0",oc:"YG1.4",on:"Tree Frog",oh:"#B0D880",m:"close"},
+  {cc:"G46",cn:"Mistletoe",ch:"#709868",oc:"YG8.3",on:"Lichen",oh:"#788060",m:"close"},
+  {cc:"G85",cn:"Verdigris",ch:"#90B890",oc:"G5.3",on:"Green Bean",oh:"#80C070",m:"close"},
+  {cc:"G99",cn:"Olive",ch:"#6C8050",oc:"YG8.5",on:"Moss",oh:"#687040",m:"close"},
+  // N GRAY
+  {cc:"N-0",cn:"Neutral Gray 0",ch:"#EBEBEB",oc:"NG0",on:"Neutral Gray 0",oh:"#EDEDED",m:"close"},
+  {cc:"N-3",cn:"Neutral Gray 3",ch:"#C8C8C8",oc:"NG3",on:"Neutral Gray 3",oh:"#C8C8C8",m:"close"},
+  {cc:"N-5",cn:"Neutral Gray 5",ch:"#A0A0A0",oc:"NG5",on:"Neutral Gray 5",oh:"#A0A0A0",m:"close"},
+  {cc:"N-7",cn:"Neutral Gray 7",ch:"#747474",oc:"NG7",on:"Neutral Gray 7",oh:"#747474",m:"close"},
+  {cc:"N-9",cn:"Neutral Gray 9",ch:"#404040",oc:"NG9",on:"Neutral Gray 9",oh:"#404040",m:"close"},
+  // R RED
+  {cc:"R00",cn:"Pinkish White",ch:"#FEEFE7",oc:"R0.1",on:"White Peach",oh:"#FEF0E8",m:"close"},
+  {cc:"R02",cn:"Rose Salmon",ch:"#FBDACD",oc:"OR2.2",on:"Shrimp",oh:"#FAC8A8",m:"close"},
+  {cc:"R05",cn:"Salmon Red",ch:"#FAB8A0",oc:"OR2.3",on:"Salmon",oh:"#F8B898",m:"close"},
+  {cc:"R08",cn:"Vermillion",ch:"#F07040",oc:"R0.5",on:"Vermillion",oh:"#EC6030",m:"close"},
+  {cc:"R12",cn:"Light Tea Rose",ch:"#FBDCCC",oc:"R2.2",on:"Peach Blossom",oh:"#F8DCC8",m:"close"},
+  {cc:"R17",cn:"Lipstick Orange",ch:"#E8684C",oc:"R0.4",on:"Red Grapefruit",oh:"#E85830",m:"close"},
+  {cc:"R22",cn:"Light Prawn",ch:"#F4A080",oc:"OR2.3",on:"Salmon",oh:"#F8B898",m:"close"},
+  {cc:"R24",cn:"Prawn",ch:"#EC8868",oc:"OR2.5",on:"Goldfish",oh:"#F09060",m:"close"},
+  {cc:"R29",cn:"Lipstick Red",ch:"#D03020",oc:"R0.6",on:"Cranberry",oh:"#CC2820",m:"close"},
+  {cc:"R35",cn:"Coral",ch:"#F08870",oc:"R0.3",on:"Coral",oh:"#F07860",m:"close"},
+  {cc:"R39",cn:"Garnet",ch:"#C03040",oc:"R1.7",on:"Carmine",oh:"#C03030",m:"close"},
+  {cc:"R56",cn:"Currant",ch:"#A1505C",oc:"R1.5",on:"Lingonberry",oh:"#A84050",m:"close"},
+  {cc:"R81",cn:"Rose Pink",ch:"#F4D2DD",oc:"R5.1",on:"Peony",oh:"#F0C8D0",m:"close"},
+  {cc:"R83",cn:"Rose Mist",ch:"#EEBEC8",oc:"R5.3",on:"Dusty Rose",oh:"#E8B8C0",m:"close"},
+  {cc:"R85",cn:"Rose Red",ch:"#E08090",oc:"R5.5",on:"Astilbe",oh:"#DC8090",m:"close"},
+  {cc:"R89",cn:"Dark Red",ch:"#A84060",oc:"R5.7",on:"Amaranth",oh:"#C04060",m:"close"},
+  // RV
+  {cc:"RV000",cn:"Pale Purple",ch:"#F7E9F2",oc:"RV0.1",on:"Cotton Candy",oh:"#FAE0F0",m:"close"},
+  {cc:"RV04",cn:"Shock Pink",ch:"#F080B0",oc:"RV0.4",on:"Hot Pink",oh:"#F070A8",m:"close"},
+  {cc:"RV06",cn:"Cerise",ch:"#E04080",oc:"RV0.6",on:"Dragon Fruit",oh:"#E03880",m:"close"},
+  {cc:"RV11",cn:"Pink",ch:"#FBDEE3",oc:"RV1.1",on:"Cherry Blossom",oh:"#FDE8F4",m:"close"},
+  {cc:"RV13",cn:"Tender Pink",ch:"#F8C8D8",oc:"RV1.3",on:"Pink Lotus",oh:"#FAC8DC",m:"close"},
+  {cc:"RV14",cn:"Begonia Pink",ch:"#F0A0C0",oc:"RV1.5",on:"Bougainvillea",oh:"#ECA0C8",m:"close"},
+  {cc:"RV17",cn:"Deep Magenta",ch:"#E060A0",oc:"RV1.7",on:"Lily Magnolia",oh:"#D86098",m:"close"},
+  {cc:"RV25",cn:"Dog Rose Flower",ch:"#F090B8",oc:"RV1.5",on:"Bougainvillea",oh:"#ECA0C8",m:"close"},
+  {cc:"RV66",cn:"Raspberry",ch:"#D04878",oc:"R2.4",on:"Raspberry",oh:"#D03870",m:"close"},
+  // V VIOLET
+  {cc:"V000",cn:"Pale Heath",ch:"#F2EDF8",oc:"V0.3",on:"Aster",oh:"#EEE8F8",m:"close"},
+  {cc:"V04",cn:"Lilac",ch:"#D0C0EC",oc:"V1.1",on:"Heather",oh:"#D8C8EC",m:"close"},
+  {cc:"V05",cn:"Marigold",ch:"#C0A8E4",oc:"V1.6",on:"Petunia",oh:"#B898D8",m:"close"},
+  {cc:"V09",cn:"Violet",ch:"#8A4A99",oc:"V2.4",on:"Violet",oh:"#8048A0",m:"close"},
+  {cc:"V17",cn:"Amethyst",ch:"#A068C0",oc:"V2.3",on:"Beautyberry",oh:"#A060B8",m:"close"},
+  {cc:"V91",cn:"Pale Grape",ch:"#E0D4E8",oc:"V1.1",on:"Heather",oh:"#D8C8EC",m:"close"},
+  {cc:"V95",cn:"Light Grape",ch:"#A888C0",oc:"V2.3",on:"Beautyberry",oh:"#A060B8",m:"close"},
+  {cc:"V99",cn:"Aubergine",ch:"#583870",oc:"V2.6",on:"Royal Purple",oh:"#603880",m:"close"},
+  // W WARM GRAY
+  {cc:"W-0",cn:"Warm Gray 0",ch:"#EEEEEA",oc:"WG0",on:"Warm Gray 0",oh:"#EEEEEA",m:"close"},
+  {cc:"W-2",cn:"Warm Gray 2",ch:"#E6E6E0",oc:"WG1",on:"Warm Gray 1",oh:"#E4E4DE",m:"close"},
+  {cc:"W-4",cn:"Warm Gray 4",ch:"#C4C4B8",oc:"WG3",on:"Warm Gray 3",oh:"#CACAC0",m:"close"},
+  {cc:"W-6",cn:"Warm Gray 6",ch:"#9C9C90",oc:"WG5",on:"Warm Gray 5",oh:"#AAAA9E",m:"close"},
+  {cc:"W-8",cn:"Warm Gray 8",ch:"#706C64",oc:"WG7",on:"Warm Gray 7",oh:"#787870",m:"close"},
+  {cc:"W-10",cn:"Warm Gray 10",ch:"#3C3830",oc:"WG9",on:"Warm Gray 9",oh:"#505048",m:"close"},
+  // Y YELLOW
+  {cc:"Y02",cn:"Canary Yellow",ch:"#FBF496",oc:"Y2.2",on:"Daffodil",oh:"#FDF488",m:"close"},
+  {cc:"Y06",cn:"Yellow",ch:"#FDE840",oc:"Y2.3",on:"Buttercup",oh:"#FEEC30",m:"close"},
+  {cc:"Y11",cn:"Pale Yellow",ch:"#FFFCD1",oc:"Y1.2",on:"Light Yellow",oh:"#FFFCE4",m:"close"},
+  {cc:"Y17",cn:"Golden Yellow",ch:"#FFE747",oc:"Y2.3",on:"Buttercup",oh:"#FEEC30",m:"close"},
+  {cc:"Y19",cn:"Napoli Yellow",ch:"#FDC800",oc:"Y1.1",on:"Ginger",oh:"#F8C810",m:"close"},
+  {cc:"Y26",cn:"Mustard",ch:"#F8D030",oc:"Y8.6",on:"Fennel Seed",oh:"#D0A030",m:"approx"},
+  {cc:"Y35",cn:"Maize",ch:"#FEE0A0",oc:"YO2.2",on:"Pudding",oh:"#FAEAC8",m:"close"},
+  {cc:"Y38",cn:"Honey",ch:"#FDD860",oc:"YO2.3",on:"Butterscotch",oh:"#F8D888",m:"close"},
+  // YG
+  {cc:"YG03",cn:"Yellow Green",ch:"#C0DC80",oc:"YG1.4",on:"Tree Frog",oh:"#B0D880",m:"close"},
+  {cc:"YG05",cn:"Salad",ch:"#A8D460",oc:"YG2.1",on:"Brimstone",oh:"#B8D840",m:"close"},
+  {cc:"YG09",cn:"Lettuce Green",ch:"#60B030",oc:"YG2.5",on:"Avocado",oh:"#70A828",m:"close"},
+  {cc:"YG11",cn:"Mignonette",ch:"#D8ECA8",oc:"YG1.2",on:"Sencha",oh:"#C0DC88",m:"close"},
+  {cc:"YG17",cn:"Grass Green",ch:"#78C048",oc:"YG1.6",on:"Matcha",oh:"#90C038",m:"close"},
+  {cc:"YG67",cn:"Moss",ch:"#809060",oc:"YG8.5",on:"Moss",oh:"#687040",m:"close"},
+  {cc:"YG99",cn:"Marine Green",ch:"#506030",oc:"YG8.7",on:"Fern",oh:"#486030",m:"close"},
+  // YR
+  {cc:"YR00",cn:"Powder Pink",ch:"#FEE8D4",oc:"OR1.2",on:"Conch",oh:"#FCDCC8",m:"close"},
+  {cc:"YR04",cn:"Chrome Orange",ch:"#FCC060",oc:"O2.4",on:"Golden Poppy",oh:"#E8A04A",m:"close"},
+  {cc:"YR07",cn:"Cadmium Orange",ch:"#FAA040",oc:"O2.4",on:"Golden Poppy",oh:"#E8A04A",m:"close"},
+  {cc:"YR14",cn:"Caramel",ch:"#F8C080",oc:"O2.2",on:"Cantaloupe",oh:"#F8A840",m:"close"},
+  {cc:"YR15",cn:"Pumpkin Yellow",ch:"#F8A858",oc:"O2.2",on:"Cantaloupe",oh:"#F8A840",m:"close"},
+  {cc:"YR18",cn:"Sanguine",ch:"#E87040",oc:"OR2.5",on:"Goldfish",oh:"#F09060",m:"close"},
+  {cc:"YR23",cn:"Yellow Ochre",ch:"#F0D98F",oc:"YO2.5",on:"Yellow Ochre",oh:"#E8C070",m:"close"},
+  {cc:"YR24",cn:"Pale Sepia",ch:"#F8D888",oc:"YO2.3",on:"Butterscotch",oh:"#F8D888",m:"close"},
+  {cc:"YR27",cn:"Tuscan Orange",ch:"#BA5537",oc:"OR2.6",on:"Red Ochre",oh:"#B85030",m:"close"},
+  {cc:"YR61",cn:"Yellowish Skin",ch:"#F8D4A8",oc:"O4.1",on:"Chihuahua",oh:"#F8D0A0",m:"close"},
+  {cc:"YR65",cn:"Atoll",ch:"#F0B878",oc:"O4.3",on:"Lioness",oh:"#F0B878",m:"close"},
+  {cc:"YR68",cn:"Orange",ch:"#E88040",oc:"O2.5",on:"Caramel",oh:"#D88030",m:"close"},
+];
+
+// ── OLO → COPIC DATA ────────────────────────────────────────────────
+const OLO = [
+  {oc:"Zero 0",on:"Zero",oh:"#FFFFFF",cc:"0",cn:"Colorless Blender",ch:"#FFFFFF",m:"close"},
+  {oc:"K",on:"Pure Black",oh:"#1a1a1a",cc:"100",cn:"Black",ch:"#0a0a0a",m:"close"},
+  {oc:"BK",on:"Blue Black",oh:"#181d22",cc:"110",cn:"Special Black",ch:"#141414",m:"approx"},
+  {oc:"RK",on:"Red Black",oh:"#1a0e0e",cc:"110",cn:"Special Black",ch:"#141414",m:"approx"},
+  {oc:"B0.2",on:"Forget-me-not",oh:"#C8E8F8",cc:"B00",cn:"Frost Blue",ch:"#E6F4F7",m:"approx"},
+  {oc:"B0.3",on:"Kyanite",oh:"#9ACBE8",cc:"B04",cn:"Tahitian Blue",ch:"#8EC8E8",m:"close"},
+  {oc:"B0.5",on:"Blue Sapphire",oh:"#1E5FA2",cc:"B16",cn:"Cyanine Blue",ch:"#1A6DB5",m:"close"},
+  {oc:"B0.6",on:"Lapis Lazuli",oh:"#1A4E90",cc:"B18",cn:"Lapis Lazuli",ch:"#1458A0",m:"close"},
+  {oc:"B0.7",on:"Ultramarine",oh:"#2240A0",cc:"B29",cn:"Ultramarine",ch:"#1040A0",m:"close"},
+  {oc:"B1.0",on:"Crystal",oh:"#D8E8F2",cc:"B60",cn:"Pale Blue Gray",ch:"#E3E7F5",m:"close"},
+  {oc:"B1.1",on:"Light Blue",oh:"#C8E2EE",cc:"B12",cn:"Ice Blue",ch:"#D4EAF2",m:"close"},
+  {oc:"B1.5",on:"Crater Lake",oh:"#5898C8",cc:"B24",cn:"Sky",ch:"#5494C8",m:"close"},
+  {oc:"B2.0",on:"Ice",oh:"#D6EDF5",cc:"B00",cn:"Frost Blue",ch:"#E6F4F7",m:"close"},
+  {oc:"B2.2",on:"Sky",oh:"#BDE0F0",cc:"B01",cn:"Mint Blue",ch:"#DAEEF5",m:"close"},
+  {oc:"B2.4",on:"Bluebird",oh:"#7BBFDF",cc:"B04",cn:"Tahitian Blue",ch:"#8EC8E8",m:"close"},
+  {oc:"B2.6",on:"Azure",oh:"#4496C8",cc:"B05",cn:"Process Blue",ch:"#4FA0D0",m:"close"},
+  {oc:"B4.1",on:"Powder Blue",oh:"#A8CCDF",cc:"B41",cn:"Powder Blue",ch:"#C4DCEC",m:"close"},
+  {oc:"B4.3",on:"Vintage Blue",oh:"#8898b4",cc:"B45",cn:"Smoky Blue",ch:"#8AAAC4",m:"close"},
+  {oc:"B4.6",on:"Blueberry",oh:"#3070A8",cc:"B06",cn:"Peacock Blue",ch:"#2878B4",m:"close"},
+  {oc:"B4.7",on:"Denim",oh:"#1a3c7a",cc:"B39",cn:"Prussian Blue",ch:"#1a3868",m:"close"},
+  {oc:"B6.0",on:"Beluga Whale",oh:"#A0B4C4",cc:"B52",cn:"Soft Greyed Blue",ch:"#AABCCC",m:"close"},
+  {oc:"B6.1",on:"Shark",oh:"#9AAABB",cc:"B93",cn:"Light Crockery Blue",ch:"#B4C4D8",m:"close"},
+  {oc:"B6.3",on:"Dolphin",oh:"#9AB4D8",cc:"B63",cn:"Light Hydrangea",ch:"#A8C0E8",m:"close"},
+  {oc:"B6.5",on:"Narwhal",oh:"#607EA8",cc:"B66",cn:"Clematis",ch:"#6A8CB4",m:"close"},
+  {oc:"B6.7",on:"Humpback Whale",oh:"#384e68",cc:"B69",cn:"Stratosphere",ch:"#3C5878",m:"close"},
+  {oc:"BG0.2",on:"Blue Budgie",oh:"#60D0D8",cc:"BG01",cn:"Aqua Blue",ch:"#9EDCE8",m:"approx"},
+  {oc:"BG0.4",on:"Turquoise",oh:"#5CBECE",cc:"BG02",cn:"New Blue",ch:"#72C8DC",m:"approx"},
+  {oc:"BG0.7",on:"Blue Iguana",oh:"#3892A8",cc:"BG05",cn:"Holiday Blue",ch:"#44A4C4",m:"close"},
+  {oc:"BG0.8",on:"Deep Sea",oh:"#1A6880",cc:"BG07",cn:"Petroleum Blue",ch:"#1E7896",m:"close"},
+  {oc:"BG1.0",on:"Glacier",oh:"#DFF0EC",cc:"BG0000",cn:"Pale Aqua",ch:"#EDF6F2",m:"close"},
+  {oc:"BG1.2",on:"Tropical Sea",oh:"#C0E4EC",cc:"BG10",cn:"Cool Shadow",ch:"#CCEAF0",m:"close"},
+  {oc:"BG1.4",on:"Robin's Egg",oh:"#C0E0D8",cc:"BG53",cn:"Ice Mint",ch:"#C4E4DC",m:"close"},
+  {oc:"BG1.6",on:"Teal",oh:"#40A8B8",cc:"BG15",cn:"Aqua",ch:"#50B4CC",m:"approx"},
+  {oc:"BG2.1",on:"Sea Glass",oh:"#BEE4DA",cc:"BG23",cn:"Coral Sea",ch:"#C9E6E0",m:"close"},
+  {oc:"BG2.3",on:"Aqua Green",oh:"#8ACCD8",cc:"BG01",cn:"Aqua Blue",ch:"#9EDCE8",m:"close"},
+  {oc:"BG2.4",on:"Fluorite",oh:"#80C4CE",cc:"BG34",cn:"Horizon Green",ch:"#8ECCD0",m:"close"},
+  {oc:"BG2.5",on:"Viridian",oh:"#3AAAB8",cc:"BG49",cn:"Duck Blue",ch:"#3C8090",m:"approx"},
+  {oc:"BG2.7",on:"Peacock",oh:"#307080",cc:"BG49",cn:"Duck Blue",ch:"#3C8090",m:"close"},
+  {oc:"BG5.1",on:"Ocean Mist",oh:"#A8C8C0",cc:"BG70",cn:"Ocean Mist",ch:"#C4D8D0",m:"close"},
+  {oc:"BG5.3",on:"Mermaid",oh:"#7AADB0",cc:"BG72",cn:"Ice Ocean",ch:"#7BBABE",m:"close"},
+  {oc:"BG5.5",on:"Dark Teal",oh:"#3A7878",cc:"BG96",cn:"Bush",ch:"#6A8C8C",m:"approx"},
+  {oc:"BG7.0",on:"Forest Mist",oh:"#B8D0C8",cc:"BG70",cn:"Ocean Mist",ch:"#C4D8D0",m:"close"},
+  {oc:"BG7.2",on:"Silver Jade",oh:"#7098A0",cc:"BG25",cn:"Grayish Cobalt",ch:"#80ACBC",m:"close"},
+  {oc:"BG7.3",on:"Blue Spruce",oh:"#688890",cc:"BG45",cn:"Nile Blue",ch:"#80AAAA",m:"close"},
+  {oc:"BG7.6",on:"Grandidierite",oh:"#507080",cc:"BG78",cn:"Bronze",ch:"#5A8080",m:"close"},
+  {oc:"BV0.0",on:"Lavender Mist",oh:"#ECE8F8",cc:"BV0000",cn:"Pale Thistle",ch:"#F2F0F8",m:"close"},
+  {oc:"BV0.1",on:"Laney Rose",oh:"#E0D8F4",cc:"BV0000",cn:"Pale Thistle",ch:"#F2F0F8",m:"close"},
+  {oc:"BV0.3",on:"Wisteria",oh:"#C8C0E8",cc:"BV01",cn:"Viola",ch:"#C8BEDD",m:"close"},
+  {oc:"BV1.1",on:"Lavender Jade",oh:"#D0D0E8",cc:"BV11",cn:"Soft Violet",ch:"#D8D0E8",m:"close"},
+  {oc:"BV1.2",on:"Woodland Phlox",oh:"#C0A8D8",cc:"BV13",cn:"Hydrangea Blue",ch:"#C0A8D4",m:"close"},
+  {oc:"BV1.4",on:"Wild Violet",oh:"#B8A8D0",cc:"BV34",cn:"Bluebell",ch:"#C0B0D8",m:"close"},
+  {oc:"BV1.7",on:"Iris",oh:"#9070C0",cc:"BV08",cn:"Blue Violet",ch:"#7060A8",m:"approx"},
+  {oc:"BV2.0",on:"Light Periwinkle",oh:"#C8C8E4",cc:"BV0000",cn:"Pale Thistle",ch:"#F2F0F8",m:"close"},
+  {oc:"BV2.2",on:"Periwinkle",oh:"#A8A8D0",cc:"BV01",cn:"Viola",ch:"#C8BEDD",m:"approx"},
+  {oc:"BV2.3",on:"Hyacinth",oh:"#8878C0",cc:"BV04",cn:"Blue Berry",ch:"#8878B8",m:"close"},
+  {oc:"BV2.4",on:"Bluebell",oh:"#7870B8",cc:"BV08",cn:"Blue Violet",ch:"#7060A8",m:"close"},
+  {oc:"BV2.6",on:"Indigo",oh:"#4840A0",cc:"BV29",cn:"Slate",ch:"#6058A0",m:"approx"},
+  {oc:"BV4.2",on:"Bellflower",oh:"#6860B0",cc:"BV08",cn:"Blue Violet",ch:"#7060A8",m:"close"},
+  {oc:"BV4.4",on:"Globe Thistle",oh:"#585098",cc:"BV17",cn:"Deep Reddish Blue",ch:"#6040A0",m:"close"},
+  {oc:"BV4.5",on:"Concord Grape",oh:"#5448A0",cc:"BV29",cn:"Slate",ch:"#6058A0",m:"close"},
+  {oc:"BV4.7",on:"Elderberry",oh:"#3C3478",cc:"BV29",cn:"Slate",ch:"#6058A0",m:"approx"},
+  {oc:"BV7.1",on:"Fog",oh:"#C8C8D8",cc:"BV20",cn:"Dull Lavender",ch:"#D0C8E0",m:"close"},
+  {oc:"BV7.3",on:"Dusk Clouds",oh:"#A0A0B8",cc:"BV20",cn:"Dull Lavender",ch:"#D0C8E0",m:"approx"},
+  {oc:"BV7.5",on:"Charcoal Violet",oh:"#707080",cc:"C-7",cn:"Cool Gray 7",ch:"#6D767C",m:"approx"},
+  {oc:"CG0",on:"Cool Gray 0",oh:"#ECEEED",cc:"C-0",cn:"Cool Gray 0",ch:"#EAEFF2",m:"close"},
+  {oc:"CG1",on:"Cool Gray 1",oh:"#E0E4E6",cc:"C-1",cn:"Cool Gray 1",ch:"#E6EBEE",m:"close"},
+  {oc:"CG3",on:"Cool Gray 3",oh:"#C8CED2",cc:"C-3",cn:"Cool Gray 3",ch:"#CED6DB",m:"close"},
+  {oc:"CG5",on:"Cool Gray 5",oh:"#A0AAAE",cc:"C-5",cn:"Cool Gray 5",ch:"#A3ADB4",m:"close"},
+  {oc:"CG7",on:"Cool Gray 7",oh:"#6A7276",cc:"C-7",cn:"Cool Gray 7",ch:"#6D767C",m:"close"},
+  {oc:"CG9",on:"Cool Gray 9",oh:"#3C4044",cc:"C-9",cn:"Cool Gray 9",ch:"#3F4549",m:"close"},
+  {oc:"G0.0",on:"Small Emerald",oh:"#28C870",cc:"G05",cn:"Emerald Green",ch:"#30A060",m:"approx"},
+  {oc:"G0.1",on:"Jadeite Glass",oh:"#E0F0E8",cc:"G00",cn:"Jade Green",ch:"#EBF5F0",m:"close"},
+  {oc:"G0.4",on:"Jade",oh:"#80C8A0",cc:"G02",cn:"Spectrum Green",ch:"#9ED4B4",m:"close"},
+  {oc:"G0.6",on:"Emerald",oh:"#20A858",cc:"G05",cn:"Emerald Green",ch:"#30A060",m:"close"},
+  {oc:"G1.2",on:"Mint",oh:"#68D4A0",cc:"G14",cn:"Apple Green",ch:"#78C898",m:"close"},
+  {oc:"G1.4",on:"Spearmint",oh:"#50B880",cc:"G03",cn:"Meadow Green",ch:"#70C090",m:"close"},
+  {oc:"G1.5",on:"Shamrock",oh:"#50C080",cc:"G14",cn:"Apple Green",ch:"#78C898",m:"close"},
+  {oc:"G1.7",on:"Evergreen",oh:"#107840",cc:"G07",cn:"Nile Green",ch:"#108050",m:"close"},
+  {oc:"G1.8",on:"Mallard",oh:"#005038",cc:"G09",cn:"Veronese Green",ch:"#006040",m:"close"},
+  {oc:"G5.0",on:"Sprout",oh:"#D8EED8",cc:"G00",cn:"Jade Green",ch:"#EBF5F0",m:"approx"},
+  {oc:"G5.1",on:"Sugar Pea",oh:"#A8D4A8",cc:"G12",cn:"Sea Green",ch:"#A8DCB8",m:"close"},
+  {oc:"G5.2",on:"Luna Moth",oh:"#8CC890",cc:"G24",cn:"Willow",ch:"#88C880",m:"close"},
+  {oc:"G5.3",on:"Green Bean",oh:"#80C070",cc:"G24",cn:"Willow",ch:"#88C880",m:"close"},
+  {oc:"G7.0",on:"Spring Mist",oh:"#C8DCC0",cc:"G12",cn:"Sea Green",ch:"#A8DCB8",m:"approx"},
+  {oc:"G7.2",on:"Sage",oh:"#A0B898",cc:"G85",cn:"Verdigris",ch:"#90B890",m:"close"},
+  {oc:"G7.4",on:"Holy Basil",oh:"#708860",cc:"G46",cn:"Mistletoe",ch:"#709868",m:"close"},
+  {oc:"G7.6",on:"Wakame",oh:"#485838",cc:"G99",cn:"Olive",ch:"#6C8050",m:"approx"},
+  {oc:"NG0",on:"Neutral Gray 0",oh:"#EDEDED",cc:"N-0",cn:"Neutral Gray 0",ch:"#EBEBEB",m:"close"},
+  {oc:"NG1",on:"Neutral Gray 1",oh:"#E4E4E4",cc:"N-0",cn:"Neutral Gray 0",ch:"#EBEBEB",m:"close"},
+  {oc:"NG3",on:"Neutral Gray 3",oh:"#C8C8C8",cc:"N-3",cn:"Neutral Gray 3",ch:"#C8C8C8",m:"close"},
+  {oc:"NG5",on:"Neutral Gray 5",oh:"#A0A0A0",cc:"N-5",cn:"Neutral Gray 5",ch:"#A0A0A0",m:"close"},
+  {oc:"NG7",on:"Neutral Gray 7",oh:"#747474",cc:"N-7",cn:"Neutral Gray 7",ch:"#747474",m:"close"},
+  {oc:"NG9",on:"Neutral Gray 9",oh:"#404040",cc:"N-9",cn:"Neutral Gray 9",ch:"#404040",m:"close"},
+  {oc:"O2.0",on:"Cuttlefish",oh:"#FDDCB0",cc:"YR14",cn:"Caramel",ch:"#F8C080",m:"close"},
+  {oc:"O2.1",on:"Mussel",oh:"#FDD0A0",cc:"YR01",cn:"Peach Puff",ch:"#FDE0B8",m:"close"},
+  {oc:"O2.2",on:"Cantaloupe",oh:"#F8A840",cc:"E15",cn:"Dark Suntan",ch:"#F8B860",m:"close"},
+  {oc:"O2.4",on:"Golden Poppy",oh:"#E8A04A",cc:"YR04",cn:"Chrome Orange",ch:"#FCC060",m:"approx"},
+  {oc:"O2.5",on:"Caramel",oh:"#D88030",cc:"E17",cn:"Reddish Brass",ch:"#D87830",m:"close"},
+  {oc:"O2.7",on:"Cinnamon",oh:"#D06030",cc:"E08",cn:"Brown",ch:"#D47040",m:"close"},
+  {oc:"O4.0",on:"Almond",oh:"#F8E8D0",cc:"E81",cn:"Ivory",ch:"#F8E8D0",m:"close"},
+  {oc:"O4.1",on:"Chihuahua",oh:"#F8D0A0",cc:"YR61",cn:"Yellowish Skin",ch:"#F8D4A8",m:"close"},
+  {oc:"O4.3",on:"Lioness",oh:"#F0B878",cc:"YR65",cn:"Atoll",ch:"#F0B878",m:"close"},
+  {oc:"O4.6",on:"Dark Oak",oh:"#C08040",cc:"E67",cn:"Golden Brown",ch:"#C07828",m:"close"},
+  {oc:"O7.1",on:"Pug",oh:"#E0B870",cc:"E84",cn:"Khaki",ch:"#D8B880",m:"close"},
+  {oc:"O7.3",on:"Macaque",oh:"#C8A050",cc:"E84",cn:"Khaki",ch:"#D8B880",m:"close"},
+  {oc:"O7.7",on:"Golden Eagle",oh:"#B07820",cc:"E67",cn:"Golden Brown",ch:"#C07828",m:"close"},
+  {oc:"O7.8",on:"Smoky Quartz",oh:"#906020",cc:"E68",cn:"Hazel",ch:"#A86020",m:"close"},
+  {oc:"OR1.0",on:"Sea Shell",oh:"#FEF0E8",cc:"R00",cn:"Pinkish White",ch:"#FEEFE7",m:"close"},
+  {oc:"OR1.1",on:"Clam",oh:"#FDDCD0",cc:"E01",cn:"Pink Flamingo",ch:"#FEEAE0",m:"close"},
+  {oc:"OR1.2",on:"Conch",oh:"#FCDCC8",cc:"E01",cn:"Pink Flamingo",ch:"#FEEAE0",m:"close"},
+  {oc:"OR1.3",on:"Papaya",oh:"#FBC4A8",cc:"E02",cn:"Fruit Pink",ch:"#FDDFCE",m:"close"},
+  {oc:"OR1.4",on:"Pumpkin",oh:"#F8A870",cc:"YR16",cn:"Apricot",ch:"#F4A060",m:"close"},
+  {oc:"OR1.6",on:"Orangutan",oh:"#E88040",cc:"YR18",cn:"Sanguine",ch:"#E87040",m:"close"},
+  {oc:"OR2.0",on:"Scallop",oh:"#FCE4D8",cc:"R12",cn:"Light Tea Rose",ch:"#FBDCCC",m:"close"},
+  {oc:"OR2.1",on:"Morganite",oh:"#F0C0B0",cc:"E93",cn:"Tea Rose",ch:"#FACCC0",m:"close"},
+  {oc:"OR2.2",on:"Shrimp",oh:"#FAC8A8",cc:"R02",cn:"Rose Salmon",ch:"#FBDACD",m:"close"},
+  {oc:"OR2.3",on:"Salmon",oh:"#F8B898",cc:"R05",cn:"Salmon Red",ch:"#FAB8A0",m:"close"},
+  {oc:"OR2.5",on:"Goldfish",oh:"#F09060",cc:"R24",cn:"Prawn",ch:"#EC8868",m:"close"},
+  {oc:"OR2.6",on:"Red Ochre",oh:"#B85030",cc:"YR27",cn:"Tuscan Orange",ch:"#BA5537",m:"close"},
+  {oc:"OR2.7",on:"Burnt Umber",oh:"#904028",cc:"E29",cn:"Burnt Umber",ch:"#883010",m:"close"},
+  {oc:"OR3.0",on:"Fennec Fox",oh:"#F8D0A8",cc:"E35",cn:"Chamois",ch:"#ECD0AD",m:"close"},
+  {oc:"OR3.2",on:"Cashew",oh:"#E8B880",cc:"E55",cn:"Light Camel",ch:"#E8C890",m:"close"},
+  {oc:"OR3.4",on:"Latte",oh:"#D0A060",cc:"E63",cn:"Caramel",ch:"#E8BC78",m:"close"},
+  {oc:"OR3.7",on:"Mocha",oh:"#905030",cc:"E19",cn:"Redwood",ch:"#A84820",m:"close"},
+  {oc:"OR3.8",on:"Coffee",oh:"#703020",cc:"E29",cn:"Burnt Umber",ch:"#883010",m:"close"},
+  {oc:"OR4.1",on:"Oyster",oh:"#D8C0AE",cc:"E72",cn:"Silver Grey",ch:"#DCCCC0",m:"close"},
+  {oc:"OR4.2",on:"Pink Granite",oh:"#C8A898",cc:"E72",cn:"Silver Grey",ch:"#DCCCC0",m:"approx"},
+  {oc:"OR4.4",on:"Rosy Bonnet",oh:"#C09080",cc:"E74",cn:"Cocoa Brown",ch:"#C8A080",m:"close"},
+  {oc:"OR4.7",on:"Chocolate",oh:"#784838",cc:"E59",cn:"Walnut",ch:"#906040",m:"close"},
+  {oc:"OR4.8",on:"Cacao Bean",oh:"#603028",cc:"E49",cn:"Dark Bark",ch:"#703820",m:"close"},
+  {oc:"OR7.1",on:"Sand",oh:"#F8EDD8",cc:"E33",cn:"Sand",ch:"#F5DBB8",m:"close"},
+  {oc:"OR7.2",on:"Rose Beige",oh:"#F0D8C0",cc:"E35",cn:"Chamois",ch:"#ECD0AD",m:"close"},
+  {oc:"OR7.4",on:"Milk Tea",oh:"#E0C090",cc:"E55",cn:"Light Camel",ch:"#E8C890",m:"close"},
+  {oc:"OR7.6",on:"Light Walnut",oh:"#B88050",cc:"E57",cn:"Light Walnut",ch:"#C09060",m:"close"},
+  {oc:"R0.0",on:"Bowen Dahlia",oh:"#FEF8F0",cc:"R00",cn:"Pinkish White",ch:"#FEEFE7",m:"close"},
+  {oc:"R0.1",on:"White Peach",oh:"#FEF0E8",cc:"R00",cn:"Pinkish White",ch:"#FEEFE7",m:"close"},
+  {oc:"R0.2",on:"Pink Lemonade",oh:"#FCE0D8",cc:"R02",cn:"Rose Salmon",ch:"#FBDACD",m:"close"},
+  {oc:"R0.3",on:"Coral",oh:"#F07860",cc:"R35",cn:"Coral",ch:"#F08870",m:"close"},
+  {oc:"R0.4",on:"Red Grapefruit",oh:"#E85830",cc:"R17",cn:"Lipstick Orange",ch:"#E8684C",m:"close"},
+  {oc:"R0.5",on:"Vermillion",oh:"#EC6030",cc:"R08",cn:"Vermillion",ch:"#F07040",m:"close"},
+  {oc:"R0.6",on:"Cranberry",oh:"#CC2820",cc:"R29",cn:"Lipstick Red",ch:"#D03020",m:"close"},
+  {oc:"R1.1",on:"Tea Rose",oh:"#FDDCD8",cc:"R12",cn:"Light Tea Rose",ch:"#FBDCCC",m:"close"},
+  {oc:"R1.4",on:"Camellia",oh:"#F8A8A0",cc:"R05",cn:"Salmon Red",ch:"#FAB8A0",m:"close"},
+  {oc:"R1.5",on:"Lingonberry",oh:"#A84050",cc:"R56",cn:"Currant",ch:"#A1505C",m:"close"},
+  {oc:"R1.7",on:"Carmine",oh:"#C03030",cc:"R39",cn:"Garnet",ch:"#C03040",m:"close"},
+  {oc:"R1.8",on:"Maroon",oh:"#901840",cc:"R89",cn:"Dark Red",ch:"#A84060",m:"approx"},
+  {oc:"R2.0",on:"Rose Quartz",oh:"#FCEAE8",cc:"R00",cn:"Pinkish White",ch:"#FEEFE7",m:"approx"},
+  {oc:"R2.2",on:"Peach Blossom",oh:"#F8DCC8",cc:"R12",cn:"Light Tea Rose",ch:"#FBDCCC",m:"close"},
+  {oc:"R2.3",on:"Flamingo",oh:"#F8C0C0",cc:"R22",cn:"Light Prawn",ch:"#F4A080",m:"approx"},
+  {oc:"R2.4",on:"Raspberry",oh:"#D03870",cc:"RV66",cn:"Raspberry",ch:"#D04878",m:"close"},
+  {oc:"R5.1",on:"Peony",oh:"#F0C8D0",cc:"R81",cn:"Rose Pink",ch:"#F4D2DD",m:"close"},
+  {oc:"R5.3",on:"Dusty Rose",oh:"#E8B8C0",cc:"R83",cn:"Rose Mist",ch:"#EEBEC8",m:"close"},
+  {oc:"R5.5",on:"Astilbe",oh:"#DC8090",cc:"R85",cn:"Rose Red",ch:"#E08090",m:"close"},
+  {oc:"R5.7",on:"Amaranth",oh:"#C04060",cc:"R89",cn:"Dark Red",ch:"#A84060",m:"close"},
+  {oc:"R7.2",on:"Pink Dolphin",oh:"#E8C0C0",cc:"R83",cn:"Rose Mist",ch:"#EEBEC8",m:"approx"},
+  {oc:"R7.6",on:"Red Clay",oh:"#B07070",cc:"E77",cn:"Maroon",ch:"#804030",m:"approx"},
+  {oc:"R7.8",on:"Hippopotamus",oh:"#806060",cc:"E77",cn:"Maroon",ch:"#804030",m:"approx"},
+  {oc:"RG0",on:"Red Gray 0",oh:"#EEE8E8",cc:"W-0",cn:"Warm Gray 0",ch:"#EEEEEA",m:"approx"},
+  {oc:"RG2",on:"Red Gray 2",oh:"#D8C8C8",cc:"W-2",cn:"Warm Gray 2",ch:"#E6E6E0",m:"approx"},
+  {oc:"RG3",on:"Red Gray 3",oh:"#C8B8B4",cc:"W-4",cn:"Warm Gray 4",ch:"#C4C4B8",m:"approx"},
+  {oc:"RG5",on:"Red Gray 5",oh:"#A89890",cc:"W-6",cn:"Warm Gray 6",ch:"#9C9C90",m:"approx"},
+  {oc:"RG6",on:"Red Gray 6",oh:"#907870",cc:"W-6",cn:"Warm Gray 6",ch:"#9C9C90",m:"approx"},
+  {oc:"RG7",on:"Red Gray 7",oh:"#705858",cc:"W-8",cn:"Warm Gray 8",ch:"#706C64",m:"approx"},
+  {oc:"RV0.1",on:"Cotton Candy",oh:"#FAE0F0",cc:"RV000",cn:"Pale Purple",ch:"#F7E9F2",m:"close"},
+  {oc:"RV0.2",on:"Bubble Gum",oh:"#F8D0E8",cc:"RV000",cn:"Pale Purple",ch:"#F7E9F2",m:"approx"},
+  {oc:"RV0.4",on:"Hot Pink",oh:"#F070A8",cc:"RV04",cn:"Shock Pink",ch:"#F080B0",m:"close"},
+  {oc:"RV0.6",on:"Dragon Fruit",oh:"#E03880",cc:"RV06",cn:"Cerise",ch:"#E04080",m:"close"},
+  {oc:"RV1.0",on:"Pastel Pink",oh:"#FEF0F8",cc:"RV11",cn:"Pink",ch:"#FBDEE3",m:"close"},
+  {oc:"RV1.1",on:"Cherry Blossom",oh:"#FDE8F4",cc:"RV11",cn:"Pink",ch:"#FBDEE3",m:"close"},
+  {oc:"RV1.2",on:"Pink",oh:"#FAD0E8",cc:"RV13",cn:"Tender Pink",ch:"#F8C8D8",m:"close"},
+  {oc:"RV1.3",on:"Pink Lotus",oh:"#FAC8DC",cc:"RV13",cn:"Tender Pink",ch:"#F8C8D8",m:"close"},
+  {oc:"RV1.5",on:"Bougainvillea",oh:"#ECA0C8",cc:"RV14",cn:"Begonia Pink",ch:"#F0A0C0",m:"close"},
+  {oc:"RV1.7",on:"Lily Magnolia",oh:"#D86098",cc:"RV17",cn:"Deep Magenta",ch:"#E060A0",m:"close"},
+  {oc:"RV1.8",on:"Fuchsia Rose",oh:"#C84080",cc:"RV06",cn:"Cerise",ch:"#E04080",m:"close"},
+  {oc:"V0.3",on:"Aster",oh:"#EEE8F8",cc:"V000",cn:"Pale Heath",ch:"#F2EDF8",m:"close"},
+  {oc:"V1.1",on:"Heather",oh:"#D8C8EC",cc:"V04",cn:"Lilac",ch:"#D0C0EC",m:"close"},
+  {oc:"V1.6",on:"Petunia",oh:"#B898D8",cc:"V05",cn:"Marigold",ch:"#C0A8E4",m:"close"},
+  {oc:"V2.1",on:"Lilac",oh:"#D8B8E8",cc:"V04",cn:"Lilac",ch:"#D0C0EC",m:"close"},
+  {oc:"V2.3",on:"Beautyberry",oh:"#A060B8",cc:"V17",cn:"Amethyst",ch:"#A068C0",m:"close"},
+  {oc:"V2.4",on:"Violet",oh:"#8048A0",cc:"V09",cn:"Violet",ch:"#8A4A99",m:"close"},
+  {oc:"V2.6",on:"Royal Purple",oh:"#603880",cc:"V99",cn:"Aubergine",ch:"#583870",m:"close"},
+  {oc:"V2.7",on:"Eggplant",oh:"#402858",cc:"V99",cn:"Aubergine",ch:"#583870",m:"approx"},
+  {oc:"V4.1",on:"Wild Geranium",oh:"#C080C8",cc:"V05",cn:"Marigold",ch:"#C0A8E4",m:"approx"},
+  {oc:"V4.3",on:"Chive Blossom",oh:"#9060A8",cc:"V17",cn:"Amethyst",ch:"#A068C0",m:"close"},
+  {oc:"V4.5",on:"Ube",oh:"#7858A0",cc:"V09",cn:"Violet",ch:"#8A4A99",m:"close"},
+  {oc:"V7.2",on:"Ash Purple",oh:"#B8A8C0",cc:"V91",cn:"Pale Grape",ch:"#E0D4E8",m:"approx"},
+  {oc:"V7.4",on:"Dried Lavender",oh:"#9888A8",cc:"V91",cn:"Pale Grape",ch:"#E0D4E8",m:"approx"},
+  {oc:"V7.6",on:"Fig",oh:"#604060",cc:"V99",cn:"Aubergine",ch:"#583870",m:"close"},
+  {oc:"V7.8",on:"Inkberry",oh:"#483858",cc:"V99",cn:"Aubergine",ch:"#583870",m:"close"},
+  {oc:"WG0",on:"Warm Gray 0",oh:"#EEEEEA",cc:"W-0",cn:"Warm Gray 0",ch:"#EEEEEA",m:"close"},
+  {oc:"WG1",on:"Warm Gray 1",oh:"#E4E4DE",cc:"W-2",cn:"Warm Gray 2",ch:"#E6E6E0",m:"close"},
+  {oc:"WG3",on:"Warm Gray 3",oh:"#CACAC0",cc:"W-4",cn:"Warm Gray 4",ch:"#C4C4B8",m:"close"},
+  {oc:"WG5",on:"Warm Gray 5",oh:"#AAAA9E",cc:"W-6",cn:"Warm Gray 6",ch:"#9C9C90",m:"close"},
+  {oc:"WG7",on:"Warm Gray 7",oh:"#787870",cc:"W-8",cn:"Warm Gray 8",ch:"#706C64",m:"close"},
+  {oc:"WG9",on:"Warm Gray 9",oh:"#505048",cc:"W-10",cn:"Warm Gray 10",ch:"#3C3830",m:"close"},
+  {oc:"Y0.1",on:"Citrine Crystal",oh:"#FFFFF0",cc:"Y11",cn:"Pale Yellow",ch:"#FFFCD1",m:"close"},
+  {oc:"Y0.3",on:"Pear",oh:"#FFFAD8",cc:"Y11",cn:"Pale Yellow",ch:"#FFFCD1",m:"close"},
+  {oc:"Y1.1",on:"Ginger",oh:"#F8C810",cc:"Y19",cn:"Napoli Yellow",ch:"#FDC800",m:"close"},
+  {oc:"Y1.2",on:"Light Yellow",oh:"#FFFCE4",cc:"Y11",cn:"Pale Yellow",ch:"#FFFCD1",m:"close"},
+  {oc:"Y1.4",on:"Lemon",oh:"#FFF880",cc:"Y02",cn:"Canary Yellow",ch:"#FBF496",m:"close"},
+  {oc:"Y2.0",on:"Elderflower",oh:"#FFFAE0",cc:"Y11",cn:"Pale Yellow",ch:"#FFFCD1",m:"close"},
+  {oc:"Y2.2",on:"Daffodil",oh:"#FDF488",cc:"Y02",cn:"Canary Yellow",ch:"#FBF496",m:"close"},
+  {oc:"Y2.3",on:"Buttercup",oh:"#FEEC30",cc:"Y06",cn:"Yellow",ch:"#FDE840",m:"close"},
+  {oc:"Y8.3",on:"Flax",oh:"#E8D060",cc:"Y26",cn:"Mustard",ch:"#F8D030",m:"approx"},
+  {oc:"Y8.6",on:"Fennel Seed",oh:"#D0A030",cc:"Y26",cn:"Mustard",ch:"#F8D030",m:"approx"},
+  {oc:"Y8.7",on:"Dark Bronze",oh:"#A87820",cc:"E67",cn:"Golden Brown",ch:"#C07828",m:"approx"},
+  {oc:"YG1.0",on:"Spring Breeze",oh:"#E8F8D0",cc:"G43",cn:"Pistachio",ch:"#B0D8A0",m:"approx"},
+  {oc:"YG1.2",on:"Sencha",oh:"#C0DC88",cc:"YG11",cn:"Mignonette",ch:"#D8ECA8",m:"close"},
+  {oc:"YG1.4",on:"Tree Frog",oh:"#B0D880",cc:"YG03",cn:"Yellow Green",ch:"#C0DC80",m:"close"},
+  {oc:"YG1.6",on:"Matcha",oh:"#90C038",cc:"YG17",cn:"Grass Green",ch:"#78C048",m:"close"},
+  {oc:"YG2.1",on:"Brimstone",oh:"#B8D840",cc:"YG05",cn:"Salad",ch:"#A8D460",m:"close"},
+  {oc:"YG2.3",on:"Muscat Grape",oh:"#98C820",cc:"YG09",cn:"Lettuce Green",ch:"#60B030",m:"approx"},
+  {oc:"YG2.5",on:"Avocado",oh:"#70A828",cc:"YG09",cn:"Lettuce Green",ch:"#60B030",m:"close"},
+  {oc:"YG8.3",on:"Lichen",oh:"#788060",cc:"G46",cn:"Mistletoe",ch:"#709868",m:"close"},
+  {oc:"YG8.5",on:"Moss",oh:"#687040",cc:"YG67",cn:"Moss",ch:"#809060",m:"close"},
+  {oc:"YG8.7",on:"Fern",oh:"#486030",cc:"YG99",cn:"Marine Green",ch:"#506030",m:"close"},
+  {oc:"YO0.2",on:"Quince",oh:"#FFF8C8",cc:"Y11",cn:"Pale Yellow",ch:"#FFFCD1",m:"close"},
+  {oc:"YO0.6",on:"Lemon Ochre",oh:"#F8E040",cc:"Y17",cn:"Golden Yellow",ch:"#FFE747",m:"close"},
+  {oc:"YO2.0",on:"Eggshell",oh:"#FFF4DC",cc:"E21",cn:"Soft Sun",ch:"#FEEFD8",m:"close"},
+  {oc:"YO2.2",on:"Pudding",oh:"#FAEAC8",cc:"E11",cn:"Barley Beige",ch:"#FEEFDE",m:"close"},
+  {oc:"YO2.3",on:"Butterscotch",oh:"#F8D888",cc:"E13",cn:"Light Suntan",ch:"#FBDC9F",m:"close"},
+  {oc:"YO2.5",on:"Yellow Ochre",oh:"#E8C070",cc:"E34",cn:"Toast",ch:"#F0C890",m:"close"},
+  {oc:"YO2.7",on:"Sepia",oh:"#A87840",cc:"E37",cn:"Sepia",ch:"#D09060",m:"approx"},
+];
+
+// ── ALTENEW → COPIC DATA ────────────────────────────────────────────
+// ac=Altenew name, as=Set, ah=hex, cc=Copic code, cn=Copic name, ch=hex, m=match
+const ALTENEW = [
+  // SET A – Cosmic Garden
+  {ac:"Lemon Drop",as:"A",ah:"#FFFBE0",cc:"Y11",cn:"Pale Yellow",ch:"#FFFCD1",m:"close"},
+  {ac:"Dandelion",as:"A",ah:"#FDE84A",cc:"Y06",cn:"Yellow",ch:"#FDE840",m:"close"},
+  {ac:"Saffron",as:"A",ah:"#FBBC20",cc:"Y17",cn:"Golden Yellow",ch:"#FFE747",m:"approx"},
+  {ac:"Caribbean",as:"A",ah:"#21C8D8",cc:"BG05",cn:"Holiday Blue",ch:"#44A4C4",m:"approx"},
+  {ac:"Cobalt",as:"A",ah:"#1850B0",cc:"B26",cn:"Cobalt Blue",ch:"#2860A0",m:"close"},
+  {ac:"Midnight",as:"A",ah:"#101840",cc:"B99",cn:"Agate",ch:"#3C4A6A",m:"approx"},
+  {ac:"Orchid",as:"A",ah:"#D090D8",cc:"V05",cn:"Marigold",ch:"#C0A8E4",m:"approx"},
+  {ac:"Amethyst",as:"A",ah:"#8048A0",cc:"V09",cn:"Violet",ch:"#8A4A99",m:"close"},
+  {ac:"Jet Black",as:"A",ah:"#101010",cc:"100",cn:"Black",ch:"#0a0a0a",m:"close"},
+  {ac:"Pewter",as:"A",ah:"#888880",cc:"W-6",cn:"Warm Gray 6",ch:"#9C9C90",m:"close"},
+  {ac:"Dove",as:"A",ah:"#DCDCD4",cc:"W-2",cn:"Warm Gray 2",ch:"#E6E6E0",m:"close"},
+  {ac:"Cotton",as:"A",ah:"#F8F6F0",cc:"W-0",cn:"Warm Gray 0",ch:"#EEEEEA",m:"approx"},
+  // SET B – Mediterranean Terrace Garden
+  {ac:"Turquoise",as:"B",ah:"#20C8B8",cc:"BG02",cn:"New Blue",ch:"#72C8DC",m:"approx"},
+  {ac:"Teal",as:"B",ah:"#108088",cc:"BG18",cn:"Teal Blue",ch:"#007090",m:"close"},
+  {ac:"Eucalyptus",as:"B",ah:"#608870",cc:"G85",cn:"Verdigris",ch:"#90B890",m:"approx"},
+  {ac:"Pine",as:"B",ah:"#285038",cc:"G09",cn:"Veronese Green",ch:"#006040",m:"close"},
+  {ac:"Sage",as:"B",ah:"#90A888",cc:"YG67",cn:"Moss",ch:"#809060",m:"approx"},
+  {ac:"Willow",as:"B",ah:"#A0C080",cc:"G24",cn:"Willow",ch:"#88C880",m:"close"},
+  {ac:"Blush",as:"B",ah:"#F8D8D0",cc:"R20",cn:"Blush",ch:"#FBDFD8",m:"close"},
+  {ac:"Peach",as:"B",ah:"#F8C0A0",cc:"YR14",cn:"Caramel",ch:"#F8C080",m:"close"},
+  {ac:"Papaya",as:"B",ah:"#F89060",cc:"YR18",cn:"Sanguine",ch:"#E87040",m:"approx"},
+  {ac:"Terracotta",as:"B",ah:"#C05838",cc:"E09",cn:"Burnt Sienna",ch:"#C05A30",m:"close"},
+  {ac:"Cinnamon",as:"B",ah:"#A04820",cc:"E19",cn:"Redwood",ch:"#A84820",m:"close"},
+  {ac:"Chocolate",as:"B",ah:"#603018",cc:"E29",cn:"Burnt Umber",ch:"#883010",m:"approx"},
+  // SET C – English Country Garden
+  {ac:"Honeydew",as:"C",ah:"#E8F8E0",cc:"G00",cn:"Jade Green",ch:"#EBF5F0",m:"close"},
+  {ac:"Pistachio",as:"C",ah:"#B0D890",cc:"G43",cn:"Pistachio",ch:"#B0D8A0",m:"close"},
+  {ac:"Fern",as:"C",ah:"#689050",cc:"YG09",cn:"Lettuce Green",ch:"#60B030",m:"approx"},
+  {ac:"Forest",as:"C",ah:"#285830",cc:"G07",cn:"Nile Green",ch:"#108050",m:"close"},
+  {ac:"Lilac",as:"C",ah:"#D0C0E8",cc:"V04",cn:"Lilac",ch:"#D0C0EC",m:"close"},
+  {ac:"Lavender",as:"C",ah:"#B8A8D8",cc:"BV34",cn:"Bluebell",ch:"#C0B0D8",m:"close"},
+  {ac:"Wisteria",as:"C",ah:"#9080C0",cc:"V05",cn:"Marigold",ch:"#C0A8E4",m:"approx"},
+  {ac:"Grape",as:"C",ah:"#603880",cc:"V99",cn:"Aubergine",ch:"#583870",m:"close"},
+  {ac:"Coral",as:"C",ah:"#F08870",cc:"R35",cn:"Coral",ch:"#F08870",m:"close"},
+  {ac:"Flamingo",as:"C",ah:"#F870A8",cc:"RV04",cn:"Shock Pink",ch:"#F080B0",m:"approx"},
+  {ac:"Crimson",as:"C",ah:"#B82040",cc:"R29",cn:"Lipstick Red",ch:"#D03020",m:"approx"},
+  {ac:"Ruby",as:"C",ah:"#980028",cc:"R29",cn:"Lipstick Red",ch:"#D03020",m:"close"},
+  // SET D – Rock Garden
+  {ac:"Oat",as:"D",ah:"#F0E4C8",cc:"E31",cn:"Brick Beige",ch:"#F7ECD7",m:"close"},
+  {ac:"Wheat",as:"D",ah:"#E0C890",cc:"E23",cn:"Hazel",ch:"#F8D08C",m:"approx"},
+  {ac:"Caramel",as:"D",ah:"#D09040",cc:"E63",cn:"Caramel",ch:"#E8BC78",m:"close"},
+  {ac:"Walnut",as:"D",ah:"#804020",cc:"E59",cn:"Walnut",ch:"#906040",m:"close"},
+  {ac:"Espresso",as:"D",ah:"#401808",cc:"E89",cn:"Pecan",ch:"#704030",m:"approx"},
+  {ac:"Slate",as:"D",ah:"#708090",cc:"B45",cn:"Smoky Blue",ch:"#8AAAC4",m:"approx"},
+  {ac:"Steel",as:"D",ah:"#506070",cc:"C-7",cn:"Cool Gray 7",ch:"#6D767C",m:"approx"},
+  {ac:"Graphite",as:"D",ah:"#484848",cc:"N-7",cn:"Neutral Gray 7",ch:"#747474",m:"approx"},
+  {ac:"Sand",as:"D",ah:"#E8D8B8",cc:"E33",cn:"Sand",ch:"#F5DBB8",m:"close"},
+  {ac:"Taupe",as:"D",ah:"#C8B898",cc:"E53",cn:"Raw Silk",ch:"#F0D8B8",m:"approx"},
+  {ac:"Stone",as:"D",ah:"#A89880",cc:"E72",cn:"Silver Grey",ch:"#DCCCC0",m:"approx"},
+  {ac:"Pebble",as:"D",ah:"#888070",cc:"W-7",cn:"Warm Gray 7",ch:"#888880",m:"close"},
+  // SET E – Tropical Garden
+  {ac:"Citrus",as:"E",ah:"#FFE030",cc:"Y06",cn:"Yellow",ch:"#FDE840",m:"close"},
+  {ac:"Mango",as:"E",ah:"#FFA020",cc:"YR07",cn:"Cadmium Orange",ch:"#FAA040",m:"close"},
+  {ac:"Tangerine",as:"E",ah:"#FF7010",cc:"YR09",cn:"Chinese Orange",ch:"#F88020",m:"close"},
+  {ac:"Hibiscus",as:"E",ah:"#E82050",cc:"R29",cn:"Lipstick Red",ch:"#D03020",m:"approx"},
+  {ac:"Bubblegum",as:"E",ah:"#F870B0",cc:"RV04",cn:"Shock Pink",ch:"#F080B0",m:"close"},
+  {ac:"Watermelon",as:"E",ah:"#F04060",cc:"R29",cn:"Lipstick Red",ch:"#D03020",m:"approx"},
+  {ac:"Peacock",as:"E",ah:"#008090",cc:"BG49",cn:"Duck Blue",ch:"#3C8090",m:"close"},
+  {ac:"Jade",as:"E",ah:"#30B080",cc:"G05",cn:"Emerald Green",ch:"#30A060",m:"approx"},
+  {ac:"Lime",as:"E",ah:"#90D020",cc:"YG05",cn:"Salad",ch:"#A8D460",m:"approx"},
+  {ac:"Kiwi",as:"E",ah:"#68A828",cc:"YG09",cn:"Lettuce Green",ch:"#60B030",m:"close"},
+  {ac:"Palm",as:"E",ah:"#207840",cc:"G07",cn:"Nile Green",ch:"#108050",m:"close"},
+  {ac:"Papyrus",as:"E",ah:"#F8EFD8",cc:"E81",cn:"Ivory",ch:"#F8E8D0",m:"close"},
+  // SET F – Sunshine Valley Garden
+  {ac:"Butter",as:"F",ah:"#FFF8B0",cc:"Y11",cn:"Pale Yellow",ch:"#FFFCD1",m:"approx"},
+  {ac:"Daffodil",as:"F",ah:"#FFE840",cc:"Y06",cn:"Yellow",ch:"#FDE840",m:"close"},
+  {ac:"Sunflower",as:"F",ah:"#FFC010",cc:"Y17",cn:"Golden Yellow",ch:"#FFE747",m:"approx"},
+  {ac:"Marigold",as:"F",ah:"#FFA020",cc:"YR07",cn:"Cadmium Orange",ch:"#FAA040",m:"close"},
+  {ac:"Apricot",as:"F",ah:"#FFC090",cc:"YR16",cn:"Apricot",ch:"#F4A060",m:"close"},
+  {ac:"Peach Fuzz",as:"F",ah:"#FFE0C0",cc:"E81",cn:"Ivory",ch:"#F8E8D0",m:"approx"},
+  {ac:"Sky Blue",as:"F",ah:"#90D0F0",cc:"B21",cn:"Baby Blue",ch:"#C4DFF2",m:"approx"},
+  {ac:"Powder Blue",as:"F",ah:"#B8D8F0",cc:"B32",cn:"Pale Blue",ch:"#B2D4EC",m:"close"},
+  {ac:"Cornflower",as:"F",ah:"#5890D0",cc:"B24",cn:"Sky",ch:"#5494C8",m:"close"},
+  {ac:"Periwinkle",as:"F",ah:"#9898D8",cc:"BV02",cn:"Prune",ch:"#B0A0D0",m:"approx"},
+  {ac:"Dusty Rose",as:"F",ah:"#E8B8B8",cc:"R83",cn:"Rose Mist",ch:"#EEBEC8",m:"close"},
+  {ac:"Rose",as:"F",ah:"#E07090",cc:"RV25",cn:"Dog Rose Flower",ch:"#F090B8",m:"approx"},
+  // SET G – Water Garden
+  {ac:"Aqua",as:"G",ah:"#60E8E0",cc:"BG01",cn:"Aqua Blue",ch:"#9EDCE8",m:"approx"},
+  {ac:"Seafoam",as:"G",ah:"#90E8D0",cc:"BG13",cn:"Mint Green",ch:"#88CCDC",m:"approx"},
+  {ac:"Sea Glass",as:"G",ah:"#80C8B8",cc:"BG23",cn:"Coral Sea",ch:"#C9E6E0",m:"approx"},
+  {ac:"Ocean",as:"G",ah:"#3090C0",cc:"B05",cn:"Process Blue",ch:"#4FA0D0",m:"close"},
+  {ac:"Cerulean",as:"G",ah:"#2870B8",cc:"B26",cn:"Cobalt Blue",ch:"#2860A0",m:"close"},
+  {ac:"Navy",as:"G",ah:"#102858",cc:"B29",cn:"Ultramarine",ch:"#1040A0",m:"approx"},
+  {ac:"Mint",as:"G",ah:"#C0F0D8",cc:"BG11",cn:"Moon White",ch:"#D4EEF5",m:"approx"},
+  {ac:"Spearmint",as:"G",ah:"#70D8A0",cc:"G03",cn:"Meadow Green",ch:"#70C090",m:"close"},
+  {ac:"Emerald",as:"G",ah:"#108050",cc:"G07",cn:"Nile Green",ch:"#108050",m:"close"},
+  {ac:"Juniper",as:"G",ah:"#285840",cc:"G09",cn:"Veronese Green",ch:"#006040",m:"approx"},
+  {ac:"Fog",as:"G",ah:"#D8E0E8",cc:"B91",cn:"Pale Grayish Blue",ch:"#D0D8E8",m:"close"},
+  {ac:"Mist",as:"G",ah:"#E8EEF4",cc:"B60",cn:"Pale Blue Gray",ch:"#E3E7F5",m:"close"},
+  // SET H – Island Garden
+  {ac:"Pink Lemonade",as:"H",ah:"#FDD8D0",cc:"R12",cn:"Light Tea Rose",ch:"#FBDCCC",m:"close"},
+  {ac:"Carnation",as:"H",ah:"#F8A0B8",cc:"RV13",cn:"Tender Pink",ch:"#F8C8D8",m:"approx"},
+  {ac:"Hot Pink",as:"H",ah:"#F83090",cc:"RV06",cn:"Cerise",ch:"#E04080",m:"approx"},
+  {ac:"Magenta",as:"H",ah:"#D02080",cc:"RV06",cn:"Cerise",ch:"#E04080",m:"close"},
+  {ac:"Fuchsia",as:"H",ah:"#C02878",cc:"RV09",cn:"Fuchsia",ch:"#D02080",m:"close"},
+  {ac:"Berry",as:"H",ah:"#800848",cc:"R89",cn:"Dark Red",ch:"#A84060",m:"approx"},
+  {ac:"Sunrise",as:"H",ah:"#FFB030",cc:"YR07",cn:"Cadmium Orange",ch:"#FAA040",m:"close"},
+  {ac:"Sienna",as:"H",ah:"#C06030",cc:"E09",cn:"Burnt Sienna",ch:"#C05A30",m:"close"},
+  {ac:"Mahogany",as:"H",ah:"#802818",cc:"E39",cn:"Leather",ch:"#A05020",m:"approx"},
+  {ac:"Almond",as:"H",ah:"#F0E0C8",cc:"E31",cn:"Brick Beige",ch:"#F7ECD7",m:"close"},
+  {ac:"Latte",as:"H",ah:"#C8A070",cc:"E37",cn:"Sepia",ch:"#D09060",m:"close"},
+  {ac:"Bark",as:"H",ah:"#806040",cc:"E57",cn:"Light Walnut",ch:"#C09060",m:"approx"},
+  // SET I – Space Garden
+  {ac:"Misty Morning",as:"I",ah:"#C8E0EC",cc:"B32",cn:"Pale Blue",ch:"#B2D4EC",m:"close"},
+  {ac:"Cloudy Sky",as:"I",ah:"#A0C0DC",cc:"B45",cn:"Smoky Blue",ch:"#8AAAC4",m:"close"},
+  {ac:"Nimbus",as:"I",ah:"#7098B8",cc:"B52",cn:"Soft Greyed Blue",ch:"#AABCCC",m:"approx"},
+  {ac:"Dark Night",as:"I",ah:"#283048",cc:"B99",cn:"Agate",ch:"#3C4A6A",m:"approx"},
+  {ac:"Grape Agate",as:"I",ah:"#604898",cc:"V09",cn:"Violet",ch:"#8A4A99",m:"approx"},
+  {ac:"Cosmic Purple",as:"I",ah:"#402878",cc:"V99",cn:"Aubergine",ch:"#583870",m:"close"},
+  {ac:"Stardust",as:"I",ah:"#E8E0F8",cc:"BV0000",cn:"Pale Thistle",ch:"#F2F0F8",m:"close"},
+  {ac:"Moonbeam",as:"I",ah:"#D8D0F0",cc:"BV0000",cn:"Pale Thistle",ch:"#F2F0F8",m:"approx"},
+  {ac:"Pinkalicious",as:"I",ah:"#F8C0E0",cc:"RV13",cn:"Tender Pink",ch:"#F8C8D8",m:"close"},
+  {ac:"Rubellite",as:"I",ah:"#E03870",cc:"RV17",cn:"Deep Magenta",ch:"#E060A0",m:"approx"},
+  {ac:"Supernova",as:"I",ah:"#F04840",cc:"R08",cn:"Vermillion",ch:"#F07040",m:"approx"},
+  {ac:"Nebula",as:"I",ah:"#D83050",cc:"R29",cn:"Lipstick Red",ch:"#D03020",m:"close"},
+  // SET J – Mystic Garden
+  {ac:"Whipped Cream",as:"J",ah:"#FFF8F0",cc:"E81",cn:"Ivory",ch:"#F8E8D0",m:"approx"},
+  {ac:"Cream Puff",as:"J",ah:"#FFE8C8",cc:"E31",cn:"Brick Beige",ch:"#F7ECD7",m:"close"},
+  {ac:"Biscotti",as:"J",ah:"#E8C890",cc:"E23",cn:"Hazel",ch:"#F8D08C",m:"approx"},
+  {ac:"Hazelnut",as:"J",ah:"#C09050",cc:"E37",cn:"Sepia",ch:"#D09060",m:"close"},
+  {ac:"Dark Chocolate",as:"J",ah:"#502010",cc:"E89",cn:"Pecan",ch:"#704030",m:"approx"},
+  {ac:"Cotton Candy",as:"J",ah:"#FDD0F0",cc:"RV000",cn:"Pale Purple",ch:"#F7E9F2",m:"close"},
+  {ac:"Petal Pink",as:"J",ah:"#F8B8D8",cc:"RV13",cn:"Tender Pink",ch:"#F8C8D8",m:"close"},
+  {ac:"Blueberry",as:"J",ah:"#504888",cc:"BV29",cn:"Slate",ch:"#6058A0",m:"approx"},
+  {ac:"Midnight Violet",as:"J",ah:"#382870",cc:"V99",cn:"Aubergine",ch:"#583870",m:"close"},
+  {ac:"Dusty Mauve",as:"J",ah:"#C0A8B8",cc:"RV93",cn:"Smokey Purple",ch:"#D890B8",m:"approx"},
+  {ac:"Rosewood",as:"J",ah:"#903050",cc:"RV99",cn:"Argyle Purple",ch:"#983068",m:"approx"},
+  {ac:"Garnet",as:"J",ah:"#A01830",cc:"R29",cn:"Lipstick Red",ch:"#D03020",m:"approx"},
+  // SET K – Beach Garden
+  {ac:"Sea Salt",as:"K",ah:"#E0F4F8",cc:"BG0000",cn:"Pale Aqua",ch:"#EDF6F2",m:"close"},
+  {ac:"Horizon",as:"K",ah:"#80C8E8",cc:"B04",cn:"Tahitian Blue",ch:"#8EC8E8",m:"close"},
+  {ac:"Deep Sea",as:"K",ah:"#186898",cc:"B16",cn:"Cyanine Blue",ch:"#1A6DB5",m:"close"},
+  {ac:"Coral Reef",as:"K",ah:"#F87060",cc:"R35",cn:"Coral",ch:"#F08870",m:"approx"},
+  {ac:"Starfish",as:"K",ah:"#F08040",cc:"YR18",cn:"Sanguine",ch:"#E87040",m:"close"},
+  {ac:"Seashell",as:"K",ah:"#FFF0E8",cc:"E81",cn:"Ivory",ch:"#F8E8D0",m:"approx"},
+  {ac:"Driftwood",as:"K",ah:"#C0A880",cc:"E44",cn:"Clay",ch:"#E8C89A",m:"approx"},
+  {ac:"Sandy Shore",as:"K",ah:"#E8D8A8",cc:"E33",cn:"Sand",ch:"#F5DBB8",m:"close"},
+  {ac:"Palm Leaf",as:"K",ah:"#48A060",cc:"G14",cn:"Apple Green",ch:"#78C898",m:"approx"},
+  {ac:"Rainforest",as:"K",ah:"#286038",cc:"G09",cn:"Veronese Green",ch:"#006040",m:"close"},
+  {ac:"Seagull",as:"K",ah:"#B8C8D0",cc:"C-3",cn:"Cool Gray 3",ch:"#CED6DB",m:"approx"},
+  {ac:"Oyster",as:"K",ah:"#D0C8B8",cc:"E72",cn:"Silver Grey",ch:"#DCCCC0",m:"close"},
+  // SET L – Woodland Garden
+  {ac:"Lichen",as:"L",ah:"#A0A860",cc:"YG67",cn:"Moss",ch:"#809060",m:"close"},
+  {ac:"Acorn",as:"L",ah:"#A06830",cc:"E47",cn:"Dark Brown",ch:"#B07040",m:"close"},
+  {ac:"Chestnut",as:"L",ah:"#783018",cc:"E39",cn:"Leather",ch:"#A05020",m:"approx"},
+  {ac:"Oak",as:"L",ah:"#603820",cc:"E79",cn:"Cashew",ch:"#604030",m:"close"},
+  {ac:"Bark Brown",as:"L",ah:"#502810",cc:"E89",cn:"Pecan",ch:"#704030",m:"approx"},
+  {ac:"Moss",as:"L",ah:"#608050",cc:"YG67",cn:"Moss",ch:"#809060",m:"approx"},
+  {ac:"Swamp Green",as:"L",ah:"#485830",cc:"YG99",cn:"Marine Green",ch:"#506030",m:"close"},
+  {ac:"Mushroom",as:"L",ah:"#B8A890",cc:"E53",cn:"Raw Silk",ch:"#F0D8B8",m:"approx"},
+  {ac:"Birch",as:"L",ah:"#E8E0D0",cc:"E53",cn:"Raw Silk",ch:"#F0D8B8",m:"close"},
+  {ac:"Hazel",as:"L",ah:"#C09858",cc:"E63",cn:"Caramel",ch:"#E8BC78",m:"approx"},
+  {ac:"Amber",as:"L",ah:"#E0980C",cc:"E67",cn:"Golden Brown",ch:"#C07828",m:"approx"},
+  {ac:"Honey",as:"L",ah:"#F0C030",cc:"Y38",cn:"Honey",ch:"#FDD860",m:"approx"},
+  // SET M – Firewood Garden
+  {ac:"Flame",as:"M",ah:"#F83810",cc:"R08",cn:"Vermillion",ch:"#F07040",m:"approx"},
+  {ac:"Ember",as:"M",ah:"#E06020",cc:"YR18",cn:"Sanguine",ch:"#E87040",m:"close"},
+  {ac:"Rust",as:"M",ah:"#C04818",cc:"E09",cn:"Burnt Sienna",ch:"#C05A30",m:"close"},
+  {ac:"Copper",as:"M",ah:"#C07030",cc:"E17",cn:"Reddish Brass",ch:"#D87830",m:"close"},
+  {ac:"Bronze",as:"M",ah:"#A06020",cc:"E67",cn:"Golden Brown",ch:"#C07828",m:"close"},
+  {ac:"Toffee",as:"M",ah:"#C87830",cc:"YO2.5",cn:"Yellow Ochre",ch:"#E0C890",m:"approx"},
+  {ac:"Burnt Sienna",as:"M",ah:"#A85030",cc:"E09",cn:"Burnt Sienna",ch:"#C05A30",m:"close"},
+  {ac:"Brick",as:"M",ah:"#B84030",cc:"E09",cn:"Burnt Sienna",ch:"#C05A30",m:"approx"},
+  {ac:"Plum",as:"M",ah:"#802850",cc:"RV99",cn:"Argyle Purple",ch:"#983068",m:"close"},
+  {ac:"Mulberry",as:"M",ah:"#682040",cc:"R89",cn:"Dark Red",ch:"#A84060",m:"approx"},
+  {ac:"Cabernet",as:"M",ah:"#581828",cc:"R89",cn:"Dark Red",ch:"#A84060",m:"approx"},
+  {ac:"Burgundy",as:"M",ah:"#601020",cc:"R29",cn:"Lipstick Red",ch:"#D03020",m:"approx"},
+  // SET N – Cottage Garden
+  {ac:"Petal",as:"N",ah:"#FDE8F0",cc:"RV11",cn:"Pink",ch:"#FBDEE3",m:"close"},
+  {ac:"Blossom",as:"N",ah:"#F8C8E0",cc:"RV13",cn:"Tender Pink",ch:"#F8C8D8",m:"close"},
+  {ac:"Rosebud",as:"N",ah:"#F090C0",cc:"RV14",cn:"Begonia Pink",ch:"#F0A0C0",m:"close"},
+  {ac:"Rose Quartz",as:"N",ah:"#E8A0B8",cc:"RV93",cn:"Smokey Purple",ch:"#D890B8",m:"approx"},
+  {ac:"Cerise",as:"N",ah:"#E02870",cc:"RV06",cn:"Cerise",ch:"#E04080",m:"close"},
+  {ac:"Raspberry",as:"N",ah:"#C01850",cc:"R56",cn:"Currant",ch:"#A1505C",m:"approx"},
+  {ac:"Meadow",as:"N",ah:"#60A848",cc:"G14",cn:"Apple Green",ch:"#78C898",m:"approx"},
+  {ac:"Garden",as:"N",ah:"#388038",cc:"G17",cn:"Forest Green",ch:"#108850",m:"approx"},
+  {ac:"Hedgerow",as:"N",ah:"#486030",cc:"YG99",cn:"Marine Green",ch:"#506030",m:"close"},
+  {ac:"Mossy Meadow",as:"N",ah:"#485830",cc:"YG99",cn:"Marine Green",ch:"#506030",m:"close"},
+  {ac:"Buttercup",as:"N",ah:"#F8E040",cc:"Y06",cn:"Yellow",ch:"#FDE840",m:"close"},
+  {ac:"Chamomile",as:"N",ah:"#F8F0A8",cc:"Y11",cn:"Pale Yellow",ch:"#FFFCD1",m:"approx"},
+];
+
+// ── OHUHU HONOLULU → COPIC DATA ─────────────────────────────────────
+// nc=new code, oc_old=old code, on=color name, oh=hex approx, cc=Copic, cn=Copic name, ch=hex, m=match
+const OHUHU = [
+  // YELLOWS
+  {nc:"Y1",oc_old:"Y1",on:"Cream",oh:"#FFFEE0",cc:"Y11",cn:"Pale Yellow",ch:"#FFFCD1",m:"close"},
+  {nc:"Y2",oc_old:"Y2",on:"Lemon Yellow",oh:"#FFF880",cc:"Y02",cn:"Canary Yellow",ch:"#FBF496",m:"close"},
+  {nc:"Y3",oc_old:"Y3",on:"Yellow",oh:"#FFE820",cc:"Y06",cn:"Yellow",ch:"#FDE840",m:"close"},
+  {nc:"Y4",oc_old:"Y4",on:"Deep Yellow",oh:"#FFD000",cc:"Y17",cn:"Golden Yellow",ch:"#FFE747",m:"approx"},
+  {nc:"Y5",oc_old:"Y5",on:"Yolk Yellow",oh:"#F8B800",cc:"Y19",cn:"Napoli Yellow",ch:"#FDC800",m:"close"},
+  {nc:"Y6",oc_old:"Y6",on:"Mustard",oh:"#E8A000",cc:"Y26",cn:"Mustard",ch:"#F8D030",m:"approx"},
+  {nc:"Y7",oc_old:"Y7",on:"Deep Mustard",oh:"#C88000",cc:"E64",cn:"Honey",ch:"#E0A848",m:"approx"},
+  {nc:"Y8",oc_old:"Y8",on:"Goldenrod",oh:"#B06800",cc:"E67",cn:"Golden Brown",ch:"#C07828",m:"approx"},
+  // YELLOW-ORANGE
+  {nc:"YO1",oc_old:"YO1",on:"Pale Peach",oh:"#FFF0D8",cc:"E00",cn:"Cotton Pearl",ch:"#FEF7EF",m:"close"},
+  {nc:"YO2",oc_old:"YO2",on:"Peach",oh:"#FFD8A8",cc:"YR01",cn:"Peach Puff",ch:"#FDE0B8",m:"close"},
+  {nc:"YO3",oc_old:"YO3",on:"Apricot",oh:"#FFC080",cc:"YR14",cn:"Caramel",ch:"#F8C080",m:"close"},
+  {nc:"YO4",oc_old:"YO4",on:"Orange",oh:"#FFA040",cc:"YR07",cn:"Cadmium Orange",ch:"#FAA040",m:"close"},
+  {nc:"YO5",oc_old:"YO5",on:"Deep Orange",oh:"#F88020",cc:"YR09",cn:"Chinese Orange",ch:"#F88020",m:"close"},
+  {nc:"YO6",oc_old:"YO6",on:"Amber",oh:"#E86810",cc:"E17",cn:"Reddish Brass",ch:"#D87830",m:"approx"},
+  {nc:"YO7",oc_old:"YO7",on:"Brown",oh:"#C05010",cc:"E08",cn:"Brown",ch:"#D47040",m:"approx"},
+  {nc:"YO8",oc_old:"YO8",on:"Deep Brown",oh:"#902808",cc:"E19",cn:"Redwood",ch:"#A84820",m:"close"},
+  // ORANGE-RED
+  {nc:"OR1",oc_old:"R010",on:"Pale Blush",oh:"#FEF0E0",cc:"E00",cn:"Cotton Pearl",ch:"#FEF7EF",m:"close"},
+  {nc:"OR2",oc_old:"R020",on:"Blush",oh:"#FFDCC0",cc:"YR00",cn:"Powder Pink",ch:"#FEE8D4",m:"close"},
+  {nc:"OR3",oc_old:"R030",on:"Peach Coral",oh:"#FFC0A0",cc:"R02",cn:"Rose Salmon",ch:"#FBDACD",m:"close"},
+  {nc:"OR4",oc_old:"R040",on:"Coral",oh:"#F8A080",cc:"YR16",cn:"Apricot",ch:"#F4A060",m:"close"},
+  {nc:"OR5",oc_old:"R050",on:"Deep Coral",oh:"#F08060",cc:"R35",cn:"Coral",ch:"#F08870",m:"close"},
+  {nc:"OR6",oc_old:"R060",on:"Salmon",oh:"#E86040",cc:"R17",cn:"Lipstick Orange",ch:"#E8684C",m:"close"},
+  {nc:"OR7",oc_old:"R070",on:"Red Orange",oh:"#E04020",cc:"R08",cn:"Vermillion",ch:"#F07040",m:"approx"},
+  {nc:"OR8",oc_old:"R080",on:"Deep Red Orange",oh:"#C02800",cc:"R29",cn:"Lipstick Red",ch:"#D03020",m:"approx"},
+  // RED
+  {nc:"R1",oc_old:"R110",on:"Pale Pink",oh:"#FEE8F0",cc:"RV000",cn:"Pale Purple",ch:"#F7E9F2",m:"approx"},
+  {nc:"R2",oc_old:"R120",on:"Light Pink",oh:"#FDD0E0",cc:"RV11",cn:"Pink",ch:"#FBDEE3",m:"close"},
+  {nc:"R3",oc_old:"R130",on:"Pink",oh:"#F8B0C8",cc:"RV13",cn:"Tender Pink",ch:"#F8C8D8",m:"close"},
+  {nc:"R4",oc_old:"R140",on:"Rose",oh:"#F08098",cc:"RV14",cn:"Begonia Pink",ch:"#F0A0C0",m:"approx"},
+  {nc:"R5",oc_old:"R150",on:"Deep Rose",oh:"#E05078",cc:"RV04",cn:"Shock Pink",ch:"#F080B0",m:"approx"},
+  {nc:"R6",oc_old:"R160",on:"Red",oh:"#D82040",cc:"R08",cn:"Vermillion",ch:"#F07040",m:"approx"},
+  {nc:"R7",oc_old:"R170",on:"Scarlet",oh:"#C01020",cc:"R29",cn:"Lipstick Red",ch:"#D03020",m:"close"},
+  {nc:"R8",oc_old:"R180",on:"Crimson",oh:"#980818",cc:"R29",cn:"Lipstick Red",ch:"#D03020",m:"approx"},
+  // RED-VIOLET
+  {nc:"RV1",oc_old:"RV1",on:"Pale Lavender",oh:"#F8E8F8",cc:"BV0000",cn:"Pale Thistle",ch:"#F2F0F8",m:"close"},
+  {nc:"RV2",oc_old:"RV2",on:"Pink Lavender",oh:"#F0C8F0",cc:"RV000",cn:"Pale Purple",ch:"#F7E9F2",m:"approx"},
+  {nc:"RV3",oc_old:"RV3",on:"Orchid",oh:"#E090D8",cc:"V05",cn:"Marigold",ch:"#C0A8E4",m:"approx"},
+  {nc:"RV4",oc_old:"RV4",on:"Magenta",oh:"#C85898",cc:"RV06",cn:"Cerise",ch:"#E04080",m:"approx"},
+  {nc:"RV5",oc_old:"RV5",on:"Deep Magenta",oh:"#B03880",cc:"RV06",cn:"Cerise",ch:"#E04080",m:"close"},
+  {nc:"RV6",oc_old:"RV6",on:"Red Violet",oh:"#982868",cc:"RV17",cn:"Deep Magenta",ch:"#E060A0",m:"approx"},
+  {nc:"RV7",oc_old:"RV7",on:"Deep Red Violet",oh:"#781848",cc:"R89",cn:"Dark Red",ch:"#A84060",m:"approx"},
+  // VIOLET
+  {nc:"V1",oc_old:"V030",on:"Pale Violet",oh:"#F0E8F8",cc:"V000",cn:"Pale Heath",ch:"#F2EDF8",m:"close"},
+  {nc:"V2",oc_old:"V160",on:"Lilac",oh:"#D8C0F0",cc:"V04",cn:"Lilac",ch:"#D0C0EC",m:"close"},
+  {nc:"V3",oc_old:"V250",on:"Lavender",oh:"#C0A0E8",cc:"V05",cn:"Marigold",ch:"#C0A8E4",m:"close"},
+  {nc:"V4",oc_old:"V330",on:"Violet",oh:"#9878D8",cc:"V09",cn:"Violet",ch:"#8A4A99",m:"approx"},
+  {nc:"V5",oc_old:"V390",on:"Purple",oh:"#7850B8",cc:"V09",cn:"Violet",ch:"#8A4A99",m:"close"},
+  {nc:"V6",oc_old:"V450",on:"Deep Purple",oh:"#583898",cc:"V99",cn:"Aubergine",ch:"#583870",m:"close"},
+  {nc:"V7",oc_old:"V340",on:"Eggplant",oh:"#402870",cc:"V99",cn:"Aubergine",ch:"#583870",m:"close"},
+  // BLUE-VIOLET
+  {nc:"BV1",oc_old:"BV1",on:"Pale Periwinkle",oh:"#E0E0F8",cc:"BV0000",cn:"Pale Thistle",ch:"#F2F0F8",m:"close"},
+  {nc:"BV2",oc_old:"BV2",on:"Periwinkle",oh:"#C0C0F0",cc:"BV01",cn:"Viola",ch:"#C8BEDD",m:"close"},
+  {nc:"BV3",oc_old:"BV3",on:"Light Blue Violet",oh:"#A0A0E0",cc:"BV02",cn:"Prune",ch:"#B0A0D0",m:"close"},
+  {nc:"BV4",oc_old:"BV4",on:"Blue Violet",oh:"#8080D0",cc:"BV04",cn:"Blue Berry",ch:"#8878B8",m:"close"},
+  {nc:"BV5",oc_old:"BV5",on:"Deep Blue Violet",oh:"#6060B8",cc:"BV08",cn:"Blue Violet",ch:"#7060A8",m:"close"},
+  {nc:"BV6",oc_old:"BV6",on:"Indigo",oh:"#4040A0",cc:"BV29",cn:"Slate",ch:"#6058A0",m:"approx"},
+  {nc:"BV7",oc_old:"BV7",on:"Dark Indigo",oh:"#282878",cc:"B29",cn:"Ultramarine",ch:"#1040A0",m:"approx"},
+  // BLUE
+  {nc:"B1",oc_old:"B380",on:"Pale Blue",oh:"#D0E8F8",cc:"B00",cn:"Frost Blue",ch:"#E6F4F7",m:"close"},
+  {nc:"B2",oc_old:"B440",on:"Light Blue",oh:"#A8D0F0",cc:"B21",cn:"Baby Blue",ch:"#C4DFF2",m:"close"},
+  {nc:"B3",oc_old:"B3",on:"Sky Blue",oh:"#80B8E8",cc:"B04",cn:"Tahitian Blue",ch:"#8EC8E8",m:"close"},
+  {nc:"B4",oc_old:"B4",on:"Cerulean",oh:"#5898D8",cc:"B24",cn:"Sky",ch:"#5494C8",m:"close"},
+  {nc:"B5",oc_old:"B5",on:"Blue",oh:"#3070C0",cc:"B05",cn:"Process Blue",ch:"#4FA0D0",m:"approx"},
+  {nc:"B6",oc_old:"B6",on:"Royal Blue",oh:"#1850A0",cc:"B26",cn:"Cobalt Blue",ch:"#2860A0",m:"close"},
+  {nc:"B7",oc_old:"B7",on:"Dark Blue",oh:"#082878",cc:"B29",cn:"Ultramarine",ch:"#1040A0",m:"approx"},
+  {nc:"B8",oc_old:"B8",on:"Navy",oh:"#081848",cc:"B99",cn:"Agate",ch:"#3C4A6A",m:"approx"},
+  // BLUE-GREEN
+  {nc:"BG1",oc_old:"BG3",on:"Pale Aqua",oh:"#D0F0F0",cc:"BG11",cn:"Moon White",ch:"#D4EEF5",m:"close"},
+  {nc:"BG2",oc_old:"BG9",on:"Aqua",oh:"#80E0E0",cc:"BG01",cn:"Aqua Blue",ch:"#9EDCE8",m:"close"},
+  {nc:"BG3",oc_old:"BG050",on:"Turquoise",oh:"#40C8D0",cc:"BG02",cn:"New Blue",ch:"#72C8DC",m:"approx"},
+  {nc:"BG4",oc_old:"BG060",on:"Teal",oh:"#20A0A8",cc:"BG05",cn:"Holiday Blue",ch:"#44A4C4",m:"approx"},
+  {nc:"BG5",oc_old:"BG070",on:"Deep Teal",oh:"#107080",cc:"BG07",cn:"Petroleum Blue",ch:"#1E7896",m:"close"},
+  {nc:"BG6",oc_old:"BG9",on:"Dark Teal",oh:"#085060",cc:"BG09",cn:"Blue Green",ch:"#006080",m:"close"},
+  // GREEN
+  {nc:"G1",oc_old:"G1",on:"Pale Green",oh:"#D8F8D8",cc:"G00",cn:"Jade Green",ch:"#EBF5F0",m:"close"},
+  {nc:"G2",oc_old:"G47",on:"Light Green",oh:"#A8E8A8",cc:"G12",cn:"Sea Green",ch:"#A8DCB8",m:"close"},
+  {nc:"G3",oc_old:"G3",on:"Green",oh:"#70C870",cc:"G14",cn:"Apple Green",ch:"#78C898",m:"close"},
+  {nc:"G4",oc_old:"G4",on:"Medium Green",oh:"#40A840",cc:"G03",cn:"Meadow Green",ch:"#70C090",m:"approx"},
+  {nc:"G5",oc_old:"G5",on:"Grass Green",oh:"#208820",cc:"G17",cn:"Forest Green",ch:"#108850",m:"approx"},
+  {nc:"G6",oc_old:"G6",on:"Forest Green",oh:"#106010",cc:"G07",cn:"Nile Green",ch:"#108050",m:"close"},
+  {nc:"G7",oc_old:"G7",on:"Dark Green",oh:"#083808",cc:"G09",cn:"Veronese Green",ch:"#006040",m:"approx"},
+  // YELLOW-GREEN
+  {nc:"YG1",oc_old:"YG1",on:"Pale Yellow Green",oh:"#F0F8C8",cc:"G00",cn:"Jade Green",ch:"#EBF5F0",m:"approx"},
+  {nc:"YG2",oc_old:"YG2",on:"Yellow Green",oh:"#D0F080",cc:"YG03",cn:"Yellow Green",ch:"#C0DC80",m:"close"},
+  {nc:"YG3",oc_old:"YG3",on:"Lime Green",oh:"#A0E040",cc:"YG05",cn:"Salad",ch:"#A8D460",m:"close"},
+  {nc:"YG4",oc_old:"YG4",on:"Apple Green",oh:"#78C020",cc:"YG09",cn:"Lettuce Green",ch:"#60B030",m:"close"},
+  {nc:"YG5",oc_old:"YG5",on:"Olive Green",oh:"#589010",cc:"YG17",cn:"Grass Green",ch:"#78C048",m:"close"},
+  {nc:"YG6",oc_old:"YG080",on:"Dark Olive",oh:"#487028",cc:"YG67",cn:"Moss",ch:"#809060",m:"approx"},
+  // GRAY TONES
+  {nc:"CG1",oc_old:"CG030",on:"Cool Gray 1",oh:"#E8ECEE",cc:"C-0",cn:"Cool Gray 0",ch:"#EAEFF2",m:"close"},
+  {nc:"CG2",oc_old:"CG050",on:"Cool Gray 2",oh:"#D0D8DC",cc:"C-3",cn:"Cool Gray 3",ch:"#CED6DB",m:"close"},
+  {nc:"CG3",oc_old:"CG070",on:"Cool Gray 3",oh:"#A8B8C0",cc:"C-5",cn:"Cool Gray 5",ch:"#A3ADB4",m:"close"},
+  {nc:"CG4",oc_old:"CG090",on:"Cool Gray 4",oh:"#788898",cc:"C-7",cn:"Cool Gray 7",ch:"#6D767C",m:"close"},
+  {nc:"CG5",oc_old:"CG5",on:"Cool Gray 5",oh:"#505860",cc:"C-9",cn:"Cool Gray 9",ch:"#3F4549",m:"close"},
+  {nc:"WG1",oc_old:"WG01",on:"Warm Gray 1",oh:"#ECEAE4",cc:"W-0",cn:"Warm Gray 0",ch:"#EEEEEA",m:"close"},
+  {nc:"WG2",oc_old:"WG050",on:"Warm Gray 2",oh:"#D4D0C8",cc:"W-4",cn:"Warm Gray 4",ch:"#C4C4B8",m:"close"},
+  {nc:"WG3",oc_old:"WG070",on:"Warm Gray 3",oh:"#A8A098",cc:"W-6",cn:"Warm Gray 6",ch:"#9C9C90",m:"close"},
+  {nc:"WG4",oc_old:"WG090",on:"Warm Gray 4",oh:"#787068",cc:"W-8",cn:"Warm Gray 8",ch:"#706C64",m:"close"},
+  {nc:"WG5",oc_old:"WG09",on:"Warm Gray 5",oh:"#484038",cc:"W-10",cn:"Warm Gray 10",ch:"#3C3830",m:"close"},
+  {nc:"NG1",oc_old:"NG03",on:"Neutral Gray 1",oh:"#ECECEC",cc:"N-0",cn:"Neutral Gray 0",ch:"#EBEBEB",m:"close"},
+  {nc:"NG2",oc_old:"NG06",on:"Neutral Gray 2",oh:"#C8C8C8",cc:"N-3",cn:"Neutral Gray 3",ch:"#C8C8C8",m:"close"},
+  {nc:"NG3",oc_old:"NG07",on:"Neutral Gray 3",oh:"#A0A0A0",cc:"N-5",cn:"Neutral Gray 5",ch:"#A0A0A0",m:"close"},
+  {nc:"NG4",oc_old:"NG09",on:"Neutral Gray 4",oh:"#707070",cc:"N-7",cn:"Neutral Gray 7",ch:"#747474",m:"close"},
+  {nc:"NG5",oc_old:"NG09",on:"Neutral Gray 5",oh:"#404040",cc:"N-9",cn:"Neutral Gray 9",ch:"#404040",m:"close"},
+  // RED-GRAY
+  {nc:"RG1",oc_old:"RG030",on:"Red Gray 1",oh:"#E8E0DC",cc:"W-0",cn:"Warm Gray 0",ch:"#EEEEEA",m:"approx"},
+  {nc:"RG2",oc_old:"RG050",on:"Red Gray 2",oh:"#C8B8B0",cc:"W-4",cn:"Warm Gray 4",ch:"#C4C4B8",m:"approx"},
+  {nc:"RG3",oc_old:"RG080",on:"Red Gray 3",oh:"#A09088",cc:"W-6",cn:"Warm Gray 6",ch:"#9C9C90",m:"approx"},
+  {nc:"RG4",oc_old:"RG110",on:"Red Gray 4",oh:"#706860",cc:"W-8",cn:"Warm Gray 8",ch:"#706C64",m:"approx"},
+  {nc:"RG5",oc_old:"RG150",on:"Red Gray 5",oh:"#504840",cc:"W-10",cn:"Warm Gray 10",ch:"#3C3830",m:"approx"},
+  // GREEN-GRAY
+  {nc:"GG1",oc_old:"GG1",on:"Green Gray 1",oh:"#E4E8E0",cc:"BG90",cn:"Gray Sky",ch:"#D4DEE0",m:"approx"},
+  {nc:"GG2",oc_old:"GG040",on:"Green Gray 2",oh:"#C0C8B8",cc:"BG75",cn:"Snowflake",ch:"#9ABCBC",m:"approx"},
+  {nc:"GG3",oc_old:"GG3",on:"Green Gray 3",oh:"#989E90",cc:"BG45",cn:"Nile Blue",ch:"#80AAAA",m:"approx"},
+  {nc:"GG4",oc_old:"GG5",on:"Green Gray 4",oh:"#707870",cc:"BG78",cn:"Bronze",ch:"#5A8080",m:"approx"},
+  {nc:"GG5",oc_old:"GG9",on:"Green Gray 5",oh:"#485048",cc:"BG99",cn:"Flagstone Blue",ch:"#4C6868",m:"approx"},
+  // BROWNS / EARTH
+  {nc:"E1",oc_old:"E010",on:"Pale Skin",oh:"#FFF0E0",cc:"E00",cn:"Cotton Pearl",ch:"#FEF7EF",m:"close"},
+  {nc:"E2",oc_old:"E030",on:"Light Skin",oh:"#FEDAD8",cc:"E01",cn:"Pink Flamingo",ch:"#FEEAE0",m:"close"},
+  {nc:"E3",oc_old:"E3",on:"Skin",oh:"#F8C8A8",cc:"YR61",cn:"Yellowish Skin",ch:"#F8D4A8",m:"close"},
+  {nc:"E4",oc_old:"E4",on:"Tan",oh:"#E8A878",cc:"YR65",cn:"Atoll",ch:"#F0B878",m:"close"},
+  {nc:"E5",oc_old:"E470",on:"Caramel",oh:"#D88848",cc:"E15",cn:"Dark Suntan",ch:"#F8B860",m:"approx"},
+  {nc:"E6",oc_old:"E434",on:"Toffee",oh:"#B86820",cc:"E37",cn:"Sepia",ch:"#D09060",m:"approx"},
+  {nc:"E7",oc_old:"E432",on:"Sienna",oh:"#905018",cc:"E47",cn:"Dark Brown",ch:"#B07040",m:"approx"},
+  {nc:"E8",oc_old:"E8",on:"Brown",oh:"#683008",cc:"E79",cn:"Cashew",ch:"#604030",m:"close"},
+  {nc:"E9",oc_old:"E9",on:"Dark Brown",oh:"#401800",cc:"E89",cn:"Pecan",ch:"#704030",m:"approx"},
+  // BLACK
+  {nc:"BK",oc_old:"BK",on:"Black",oh:"#101010",cc:"100",cn:"Black",ch:"#0a0a0a",m:"close"},
+];
+
+// ── FAMILY DEFINITIONS ───────────────────────────────────────────────
+const FAM_COPIC = {"0":"Specials","B":"Blue","BG":"Blue Green","BV":"Blue Violet","C":"Cool Gray","E":"Earth","G":"Green","N":"Neutral Gray","R":"Red","RV":"Red Violet","V":"Violet","W":"Warm Gray","Y":"Yellow","YG":"Yellow Green","YR":"Yellow Red"};
+const FAM_OLO = {"Zero":"Specials","K":"Black","BK":"Black","RK":"Black","B":"Blue","BG":"Blue Green","BV":"Blue Violet","CG":"Cool Gray","G":"Green","NG":"Neutral Gray","O":"Orange","OR":"Orange Red","R":"Red","RG":"Red Gray","RV":"Red Violet","V":"Violet","WG":"Warm Gray","Y":"Yellow","YG":"Yellow Green","YO":"Yellow Orange"};
+const FAM_ALTENEW = {"A":"Set A","B":"Set B","C":"Set C","D":"Set D","E":"Set E","F":"Set F","G":"Set G","H":"Set H","I":"Set I","J":"Set J","K":"Set K","L":"Set L","M":"Set M","N":"Set N"};
+const FAM_OHUHU = {"Y":"Yellow","YO":"Yellow Orange","OR":"Orange Red","R":"Red","RV":"Red Violet","V":"Violet","BV":"Blue Violet","B":"Blue","BG":"Blue Green","G":"Green","YG":"Yellow Green","CG":"Cool Gray","WG":"Warm Gray","NG":"Neutral Gray","RG":"Red Gray","GG":"Green Gray","E":"Earth/Skin","BK":"Black"};
+
+let currentTab = 'copic_olo';
+
+function copicFam(code) {
+  if(code==="0"||code==="100"||code==="110") return "0";
+  const m=code.match(/^([A-Z]+)/); return m?m[1]:"?";
+}
+function oloFam(code) {
+  if(!code) return "?";
+  if(code==="Zero 0") return "Zero";
+  if(code==="K") return "K"; if(code==="BK") return "BK"; if(code==="RK") return "RK";
+  const m=code.match(/^([A-Za-z]+)/); return m?m[1].toUpperCase():"?";
+}
+function altFam(set) { return set||"?"; }
+function ohuhuFam(code) {
+  if(!code) return "?";
+  const m=code.match(/^([A-Za-z]+)/); return m?m[1].toUpperCase():"?";
+}
+
+function switchTab(t) {
+  currentTab=t;
+  document.querySelectorAll('.tab').forEach((el,i)=>{
+    el.classList.toggle('active',['copic_olo','olo_copic','altenew_copic','ohuhu_copic'][i]===t);
+  });
+  buildFamilyFilter();
+  render();
+}
+
+function buildFamilyFilter() {
+  const sel=document.getElementById('family-filter');
+  let opts='<option value="">All families</option>';
+  let fams;
+  if(currentTab==='copic_olo') fams=FAM_COPIC;
+  else if(currentTab==='olo_copic') fams=FAM_OLO;
+  else if(currentTab==='altenew_copic') fams=FAM_ALTENEW;
+  else fams=FAM_OHUHU;
+  Object.entries(fams).forEach(([k,v])=>{ opts+=`<option value="${k}">${k} — ${v}</option>`; });
+  sel.innerHTML=opts;
+}
+
+function hx(hex) {
+  if(!hex) return '#000';
+  const r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);
+  return (r*299+g*587+b*114)/1000>140?'#000':'#fff';
+}
+
+function badge(m) {
+  if(m==="close") return '<span class="match-badge match-exact">Close</span>';
+  if(m==="approx") return '<span class="match-badge match-close">Approx</span>';
+  return '<span class="match-badge match-none">No match</span>';
+}
+
+function render() {
+  const q=document.getElementById('search').value.toLowerCase();
+  const fam=document.getElementById('family-filter').value;
+  const mt=document.getElementById('match-filter').value;
+  const tab=currentTab;
+
+  let DATA, getFamily, srcLabel, dstLabel, getKey;
+  if(tab==='copic_olo') {
+    DATA=COPIC; getFamily=d=>copicFam(d.cc); srcLabel='Copic'; dstLabel='OLO';
+    getKey=d=>`${d.cc} ${d.cn} ${d.oc||''} ${d.on||''}`;
+  } else if(tab==='olo_copic') {
+    DATA=OLO; getFamily=d=>oloFam(d.oc); srcLabel='OLO'; dstLabel='Copic';
+    getKey=d=>`${d.oc} ${d.on} ${d.cc||''} ${d.cn||''}`;
+  } else if(tab==='altenew_copic') {
+    DATA=ALTENEW; getFamily=d=>altFam(d.as); srcLabel='Altenew'; dstLabel='Copic';
+    getKey=d=>`${d.ac} ${d.as} ${d.cc||''} ${d.cn||''}`;
+  } else {
+    DATA=OHUHU; getFamily=d=>ohuhuFam(d.nc); srcLabel='Ohuhu'; dstLabel='Copic';
+    getKey=d=>`${d.nc} ${d.oc_old||''} ${d.on} ${d.cc||''} ${d.cn||''}`;
+  }
+
+  const filtered=DATA.filter(d=>{
+    if(fam&&getFamily(d)!==fam) return false;
+    if(mt&&d.m!==mt) return false;
+    if(q&&!getKey(d).toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  const total=DATA.length;
+  const close=DATA.filter(d=>d.m==='close').length;
+  const approx=DATA.filter(d=>d.m==='approx').length;
+  const none=DATA.filter(d=>d.m==='none').length;
+  document.getElementById('stats').innerHTML=
+    `Showing <span class="stat">${filtered.length}</span>/<span class="stat">${total}</span> &nbsp;·&nbsp; Close: <span class="stat">${close}</span> &nbsp;·&nbsp; Approx: <span class="stat">${approx}</span> &nbsp;·&nbsp; No match: <span class="stat">${none}</span>`;
+
+  let lastFam=null, html='';
+  const famNames = tab==='copic_olo'?FAM_COPIC:tab==='olo_copic'?FAM_OLO:tab==='altenew_copic'?FAM_ALTENEW:FAM_OHUHU;
+
+  if(!filtered.length) { document.getElementById('grid').innerHTML='<div class="empty-state">No colors match.</div>'; return; }
+
+  filtered.forEach(d=>{
+    const fv=getFamily(d);
+    if(fv!==lastFam) {
+      html+=`<div class="family-divider">${famNames[fv]||fv}</div>`;
+      lastFam=fv;
+    }
+
+    let srcCode,srcName,srcHex,dstCode,dstName,dstHex,extraLine='';
+    if(tab==='copic_olo') {
+      srcCode=d.cc; srcName=d.cn; srcHex=d.ch; dstCode=d.oc||'—'; dstName=d.on||'No equivalent'; dstHex=d.oh;
+    } else if(tab==='olo_copic') {
+      srcCode=d.oc; srcName=d.on; srcHex=d.oh; dstCode=d.cc||'—'; dstName=d.cn||'No equivalent'; dstHex=d.ch;
+    } else if(tab==='altenew_copic') {
+      srcCode=d.ac; srcName=`Set ${d.as}`; srcHex=d.ah; dstCode=d.cc||'—'; dstName=d.cn||'No equivalent'; dstHex=d.ch;
+    } else {
+      srcCode=d.nc; srcName=d.on; srcHex=d.oh; dstCode=d.cc||'—'; dstName=d.cn||'No equivalent'; dstHex=d.ch;
+      if(d.oc_old&&d.oc_old!==d.nc) extraLine=`<div class="old-code">Old: ${d.oc_old}</div>`;
+    }
+
+    const dbg=dstHex||'#e8e4de';
+    html+=`<div class="card${d.m==='none'?' no-match':''}">
+      <div class="card-colors">
+        <div class="swatch" style="background:${srcHex}">
+          <span class="swatch-label" style="color:${hx(srcHex)}">${srcLabel[0]}</span>
+        </div>
+        <div class="divider"></div>
+        <div class="swatch" style="background:${dbg}">
+          ${dstHex?`<span class="swatch-label" style="color:${hx(dstHex)}">${dstLabel[0]}</span>`:''}
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-row">
+          <div class="brand-block">
+            <div class="brand-tag">${srcLabel}</div>
+            <div class="color-code">${srcCode}</div>
+            <div class="color-name">${srcName}</div>
+          </div>
+          <div class="arrow">→</div>
+          <div class="brand-block">
+            <div class="brand-tag">${dstLabel}</div>
+            <div class="color-code">${dstCode}</div>
+            <div class="color-name">${dstName}</div>
+            ${extraLine}
+          </div>
+          ${badge(d.m)}
+        </div>
+      </div>
+    </div>`;
+  });
+  document.getElementById('grid').innerHTML=html;
+}
+
+buildFamilyFilter();
+render();
+</script>
+</body>
+</html>
